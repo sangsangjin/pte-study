@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTE Academic 유형별 공부 가이드</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#fff; --text:#1d2433; --muted:#667085; --line:#e4e7ee; --soft:#f1f3f8;
+  --sp:#e8590c; --sp-bg:#fff1e8;
+  --wr:#1c7ed6; --wr-bg:#e7f3ff;
+  --rd:#2b8a3e; --rd-bg:#e9f8ec;
+  --ls:#7048e8; --ls-bg:#f0ebff;
+  --warn:#c92a2a; --warn-bg:#fff0f0; --ok:#2b8a3e; --ok-bg:#ebfbee; --gold:#f08c00;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1218;--card:#171b24;--text:#e6e9ef;--muted:#98a2b3;--line:#2a303c;--soft:#1f2430;
+  --sp-bg:#3a2214;--wr-bg:#132a40;--rd-bg:#15301c;--ls-bg:#251b45;--warn-bg:#3a1616;--ok-bg:#15301c;
+  --shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+a{color:inherit}
+code,pre{font-family:"SF Mono",Menlo,Consolas,monospace}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center}
+.brand{font-weight:800;font-size:17px;white-space:nowrap}
+.brand small{font-weight:500;color:var(--muted);margin-left:6px}
+.search{flex:1;max-width:420px;position:relative}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px}
+.search span{position:absolute;left:11px;top:8px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{width:120px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wr),var(--ls));width:0;transition:width .3s}
+
+.layout{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:230px 1fr;gap:24px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.side{display:none}.prog .bar{width:70px}.brand small{display:none}}
+
+/* sidebar */
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+.side h4{margin:16px 0 6px;font-size:12px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.side a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:5px 10px;border-radius:8px;font-size:13.5px}
+.side a:hover{background:var(--soft)}
+.side a .d{font-size:11px;color:var(--muted)}
+.side .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px}
+
+/* generic */
+h1{font-size:28px;margin:4px 0 6px;letter-spacing:-.02em}
+h2{font-size:22px;margin:36px 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2 .pill{font-size:12px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+@media (max-width:560px){.g3,.g4{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.sp{color:var(--sp);background:var(--sp-bg)} .wr{color:var(--wr);background:var(--wr-bg)}
+.rd{color:var(--rd);background:var(--rd-bg)} .ls{color:var(--ls);background:var(--ls-bg)}
+.note{font-size:12.5px;color:var(--muted)}
+.disclaimer{border-left:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:8px;font-size:13.5px;margin:12px 0}
+
+/* overview parts */
+.part{border-top:5px solid}
+.part h3{margin:0 0 2px;font-size:17px}
+.part .t{font-size:13px;color:var(--muted);margin-bottom:10px}
+.part ul{margin:0;padding-left:0;list-style:none}
+.part li a{display:flex;justify-content:space-between;text-decoration:none;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.part li a:hover b{text-decoration:underline}
+
+/* priority */
+.pri-row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.pri-row a{text-decoration:none;font-weight:600}
+.pri-bar{height:14px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex}
+.pri-bar i{display:block;height:100%}
+.pri-row .v{font-size:12.5px;color:var(--muted);text-align:right}
+@media (max-width:560px){.pri-row{grid-template-columns:100px 1fr 70px}}
+
+/* top 10 */
+.top10{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:760px){.top10{grid-template-columns:1fr}}
+.top10 li{counter-increment:n;position:relative;padding:12px 14px 12px 48px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px}
+.top10 li::before{content:counter(n);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;
+  background:var(--text);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center}
+
+/* task card */
+.task{margin:18px 0;padding:0;overflow:hidden}
+.task-h{padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.abbr{font-weight:800;font-size:15px;padding:6px 10px;border-radius:10px;min-width:56px;text-align:center}
+.task-h .nm{flex:1;min-width:200px}
+.task-h .nm b{font-size:17px;display:block;line-height:1.3}
+.task-h .nm span{color:var(--muted);font-size:13px}
+.stars{color:var(--gold);letter-spacing:1px;font-size:14px}
+.chev{transition:transform .2s;color:var(--muted)}
+.task.closed .chev{transform:rotate(-90deg)}
+.task.closed .task-b{display:none}
+.task-b{padding:16px 20px 20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.fact{background:var(--soft);border-radius:10px;padding:8px 11px}
+.fact .k{font-size:11.5px;color:var(--muted);display:block}
+.fact .v{font-size:14px;font-weight:600}
+.blk{margin:14px 0 0}
+.blk h5{margin:0 0 6px;font-size:13px;letter-spacing:.02em;color:var(--muted);display:flex;align-items:center;gap:6px}
+.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 4px 30px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:6px;font-size:12px;font-weight:700;display:grid;place-items:center;background:var(--soft)}
+.tips{margin:0;padding-left:18px} .tips li{margin:3px 0}
+.dont{background:var(--warn-bg);border-radius:10px;padding:10px 14px}
+.dont h5{color:var(--warn)}
+.dont ul{margin:0;padding-left:18px} .dont li{margin:2px 0}
+.tpl{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;line-height:1.65;margin:0}
+.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.checks label{display:flex;gap:9px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14px}
+.checks input{margin-top:4px;width:16px;height:16px;accent-color:var(--ok)}
+.checks label.done span{color:var(--muted);text-decoration:line-through}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.log{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.log button,.btn{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-weight:600}
+.log button:hover,.btn:hover{background:var(--soft)}
+.log textarea{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--text);padding:8px 10px;font:inherit;font-size:13.5px;resize:vertical}
+.vids{font-size:12.5px;color:var(--muted)} .vids a{color:var(--muted)}
+.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--gold) 35%,transparent) 60%);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}
+mark{background:color-mix(in srgb,var(--gold) 40%,transparent);color:inherit;border-radius:3px}
+.hidden{display:none!important}
+.foot{color:var(--muted);font-size:13px;margin:40px 0 20px}
+@media print{.top,.side,.log,.copy,.toolbar{display:none!important}.layout{display:block}.task.closed .task-b{display:block}.card{box-shadow:none;break-inside:avoid}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+
+/* 오답노트 / 필기 */
+.form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.form .full{grid-column:1/-1} .form .half{grid-column:span 2}
+@media (max-width:760px){.form{grid-template-columns:1fr 1fr}.form .half{grid-column:1/-1}}
+.form label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.form input,.form select,.form textarea,.nb-ed input,.nb-ed textarea,.filters select,.filters input{
+  font:inherit;font-size:14px;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.form textarea{min-height:60px;resize:vertical}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px}
+.tagpick button{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.tagpick button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px}
+.filters select,.filters input{width:auto}
+.wn{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.wn.ok{opacity:.6}
+.wn-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.wn-h .date{font-size:12.5px;color:var(--muted)}
+.wn-h .sp2{flex:1}
+.wn-g{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;font-size:14px}
+.wn-g dt{color:var(--muted);font-size:12.5px;padding-top:2px}
+.wn-g dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.wn-g dd.bad{color:var(--warn)} .wn-g dd.good{color:var(--ok);font-weight:600}
+.mini{font-size:12px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.stat{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.nb{display:grid;grid-template-columns:220px 1fr;gap:14px;min-height:340px}
+@media (max-width:760px){.nb{grid-template-columns:1fr}}
+.nb-list{border-right:1px solid var(--line);padding-right:10px;max-height:460px;overflow:auto}
+@media (max-width:760px){.nb-list{border-right:0;padding-right:0;max-height:200px}}
+.nb-list div{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.nb-list div:hover{background:var(--soft)}
+.nb-list div.on{background:var(--soft);font-weight:700}
+.nb-list small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.nb-ed{display:flex;flex-direction:column;gap:8px}
+.nb-ed textarea{min-height:300px;resize:vertical;line-height:1.7}
+.nb-ed .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nb-ed .row select{width:auto}
+.cardlink{font-size:12.5px;margin-left:4px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand">📘 PTE 공부 가이드<small>Academic · 2026</small></div>
+  <div class="search"><span>🔍</span><input id="q" type="search" placeholder="팁 검색 (예: 템플릿, pitch, 철자)"></div>
+  <div class="prog"><span id="progTxt">0%</span><div class="bar"><i id="progBar"></i></div></div>
+</div></header>
+
+<div class="layout">
+<nav class="side" id="side"></nav>
+
+<main id="main">
+
+<section id="home">
+  <h1>PTE Academic 유형별 공부 가이드</h1>
+  <p class="lead">22개 문항 유형 각각에 <b>공식 포맷</b> + <b>Skills PTE Academic 최신 영상 40개 팁</b>을 넣어 정리했습니다. 체크리스트·연습 기록은 이 브라우저에 자동 저장됩니다.</p>
+  <div class="disclaimer">ℹ️ <b>공식 정보</b>(시간·길이)는 Pearson 공식 페이지 기준입니다. <b>문항 수·점수 기여도·채점 비율</b>은 Pearson이 공개하지 않아서 대비 업계에서 흔히 쓰는 범위나 채널 추정치를 적었습니다. 참고용으로만 보세요.</div>
+  <div class="toolbar">
+    <button class="btn" id="expandAll">모두 펼치기</button>
+    <button class="btn" id="collapseAll">모두 접기</button>
+    <button class="btn" id="todayBtn">🎯 오늘 할 유형 추천</button>
+  </div>
+  <div id="todayBox"></div>
+</section>
+
+<section id="wrong">
+  <h2>📝 오답노트</h2>
+  <p class="lead">틀린 문제를 유형·원인별로 기록하고, 다시 풀면 "복습 완료"로 표시하세요.</p>
+  <div class="card">
+    <form class="form" id="wnForm" autocomplete="off">
+      <label>유형<select id="wnTask" required></select></label>
+      <label>날짜<input type="date" id="wnDate"></label>
+      <label class="half">출처 (선택)<input id="wnSrc" placeholder="예: 모의고사 3회, 포털 #1234, 실전"></label>
+      <label class="full">문제 / 상황<textarea id="wnQ" placeholder="문장, 빈칸 앞뒤, 오디오 내용 등" required></textarea></label>
+      <label class="half">내 답 (틀린 것)<textarea id="wnMine" placeholder="내가 쓴/고른/말한 답"></textarea></label>
+      <label class="half">정답 / 올바른 방법<textarea id="wnRight" placeholder="정답, 맞는 콜로케이션, 맞는 철자 등"></textarea></label>
+      <div class="full"><div class="note" style="margin-bottom:6px">틀린 원인 (여러 개 선택 가능)</div><div class="tagpick" id="wnTags"></div></div>
+      <label class="full">배운 점 / 다음엔 이렇게 (선택)<textarea id="wnLesson" placeholder="예: has 뒤엔 p.p. / 빈칸 비워두고 끝까지 읽기"></textarea></label>
+      <div class="full" style="display:flex;gap:8px;align-items:center"><button class="btn primary" type="submit" id="wnSubmit">+ 오답 추가</button><button class="btn" type="button" id="wnCancel" style="display:none">수정 취소</button><span class="note" id="wnMsg"></span></div>
+    </form>
+  </div>
+  <div class="filters">
+    <select id="fTask"><option value="">전체 유형</option></select>
+    <select id="fTag"><option value="">전체 원인</option></select>
+    <select id="fState"><option value="todo">복습 필요</option><option value="">전체</option><option value="done">복습 완료</option></select>
+    <input id="fText" type="search" placeholder="오답 검색">
+    <span class="note" id="wnCount"></span>
+  </div>
+  <div id="wnStat" class="stat"></div>
+  <div id="wnList"></div>
+</section>
+
+<section id="notebook">
+  <h2>✏️ 필기 노트</h2>
+  <p class="lead">수업·영상 필기, 콜로케이션 모음, 나만의 템플릿 등을 자유롭게 정리하세요. 입력하면 자동 저장됩니다.</p>
+  <div class="card nb">
+    <div>
+      <button class="btn primary" id="nbNew" style="width:100%;margin-bottom:8px">+ 새 노트</button>
+      <div class="nb-list" id="nbList"></div>
+    </div>
+    <div class="nb-ed" id="nbEd"></div>
+  </div>
+</section>
+
+<section id="backup">
+  <h2>💾 백업 / 다른 기기로 옮기기</h2>
+  <div class="card">
+    <p style="margin:0 0 10px">체크, 연습 기록, 메모, 오답노트, 필기는 <b>이 브라우저에만</b> 저장됩니다. 브라우저 데이터를 지우거나 다른 기기에서 열면 보이지 않으니 주기적으로 백업하세요.</p>
+    <div class="toolbar">
+      <button class="btn primary" id="exportBtn">⬇️ 백업 파일 내보내기 (.json)</button>
+      <label class="btn" style="display:inline-flex;align-items:center;gap:6px">⬆️ 백업 불러오기<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label>
+      <button class="btn" id="exportMd">📄 오답노트·필기 Markdown으로 내보내기</button>
+    </div>
+    <p class="note" style="margin:8px 0 0">팁: 내보낸 파일을 이 가이드와 같은 Google Drive 폴더에 두면 다른 컴퓨터에서 "불러오기"로 이어서 쓸 수 있습니다.</p>
+  </div>
+</section>
+
+<section id="structure">
+  <h2>🧭 시험 구조 한눈에</h2>
+  <p class="lead">약 2시간 · 3파트 · 22유형 · 점수 10~90 (Overall + Speaking/Writing/Reading/Listening)</p>
+  <div class="grid g3" id="parts"></div>
+  <p class="note" style="margin-top:10px">색상: <span class="pill sp">Speaking</span> <span class="pill wr">Writing</span> <span class="pill rd">Reading</span> <span class="pill ls">Listening</span> — 문항 하나가 여러 영역 점수에 함께 반영됩니다(통합 채점).</p>
+</section>
+
+<section id="priority">
+  <h2>🎯 우선순위: 어디에 시간을 써야 하나</h2>
+  <p class="lead">채널이 추정한 문항별 점수 기여도(Academic)입니다. 막대가 길수록 먼저 공부하세요.</p>
+  <div class="card" id="priList"></div>
+</section>
+
+<section id="top10">
+  <h2>🔥 전 유형 공통 핵심 10가지</h2>
+  <ol class="top10">
+    <li><b>스피킹은 자연스러움·명료함·적정 pitch.</b> 노래하듯 억양 넣으면 연습 점수가 좋아도 실제 65~70.</li>
+    <li><b>말하다 틀려도 되돌아가 고치지 말 것.</b> 정정하면 더듬는 것(fumble)으로 처리돼 유창성이 떨어집니다.</li>
+    <li><b>스피킹은 문법 채점 X.</b> 내용 일치·유창성·발음만 봅니다.</li>
+    <li><b>긴 암기 템플릿 금지.</b> 템플릿 단어는 내용 0점이고, 사람 검토(human review)로 넘어가면 0점 위험.</li>
+    <li><b>RL·SGD·SST는 오디오 문장 그대로 받아적기.</b> 들을 땐 듣고, 쓸 땐 쓴다.</li>
+    <li><b>RS는 처음부터 50~70% 정확히</b>(긴 문장만). 짧은 문장은 전부.</li>
+    <li><b>SWT는 한 문장 + 지문 전체 커버.</b> 앞 3문장 복붙은 2/4점 이하.</li>
+    <li><b>에세이는 질문에 정확히 답하기.</b> 아이디어 2개를 주장→이유→예시→결론으로.</li>
+    <li><b>WFD가 쓰기의 빅보스(30~50점).</b> WFD 들어갈 때 4분 이상 남기기.</li>
+    <li><b>비중 낮은 문항은 즉시 찍고 넘기기</b> → 시간을 WFD·RFIB로.</li>
+  </ol>
+</section>
+
+<section id="voice">
+  <h2>🎙️ 스피킹 공통: 목소리·시험장</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:16px">목소리 기준</h3>
+      <div class="tablewrap"><table>
+        <tr><th>항목</th><th>권장</th></tr>
+        <tr><td>Pitch (남)</td><td>140~170Hz (150~170 권장)</td></tr>
+        <tr><td>Pitch (여)</td><td><b>220~240Hz</b>. 280+는 얇고 부자연스러워 감점</td></tr>
+        <tr><td>억양</td><td>친구와 대화하듯 <b>모노톤</b>. 큰 높낮이 변화는 3 이하</td></tr>
+        <tr><td>발음</td><td>액센트 무관. 또렷하게, 입 크게</td></tr>
+        <tr><td>굵은 목소리</td><td>크게 말하기 ❌ → 톤을 <b>살짝 날카롭게</b> ✅</td></tr>
+      </table></div>
+      <p class="note">📌 사례: pitch 180 → 280으로 과하게 올려 68점 → 220~240으로 살짝 조정 후 10일 만에 <b>90</b>.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:16px">시험장 운영</h3>
+      <ul class="tips">
+        <li>마이크는 오디오 끝나도 <b>바로 안 켜짐</b> → 화면의 <b>"Recording"/파란 바</b>를 확인하고 말하기 (RS는 beep 없을 수 있음).</li>
+        <li><b>3초 무음이면 마이크 자동 종료.</b></li>
+        <li>마이크는 입과 평행, 손가락 3개 거리. 숨이 직접 닿지 않게.</li>
+        <li>시작 전 마이크 테스트로 녹음·재생 확인. 이상하면 교체 요청.</li>
+        <li>옆 사람이 시끄러우면 현재 문항 끝나고 손들어 감독관 호출.</li>
+        <li>RL 비디오, SGD 화자 2명, 짧은 오디오 같은 <b>예상 밖 변형에 당황하지 말 것</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="tasks"></section>
+
+<section id="traps">
+  <h2>⚠️ 시험 당일 체크리스트</h2>
+  <div class="card checks" id="examChecks"></div>
+</section>
+
+<section id="routine">
+  <h2>📅 꾸준히 공부하는 루틴 (제안)</h2>
+  <div class="grid g3">
+    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">매일 (60~90분)</h3><ul class="tips">
+      <li>팟캐스트 15~20분 (출퇴근·산책, 1.5배속도)</li>
+      <li>WFD 15~20문항 (3단계 방식)</li>
+      <li>RS 10문항 녹음 → 다시 듣기 (pitch·모노톤 확인)</li>
+      <li>RFIB/RWFIB 5문항 + 모르는 콜로케이션 기록</li>
+    </ul></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">격일</h3><ul class="tips">
+      <li>DI 3개 + RL 2개 + SGD 1개 (손 노트)</li>
+      <li>SWT 2개 (카테고리 방식) + SST 1개</li>
+      <li>RTS 2개 (20~25초 맞추기)</li>
+    </ul></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">주 1~2회</h3><ul class="tips">
+      <li>에세이 1편 (16분 작성 + 4분 교정)</li>
+      <li>리딩 파트 타이머 실전 (20~25분)</li>
+      <li>주말: 모의고사 + 이 페이지 체크리스트 점검</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>📚 참고 자료</h2>
+  <div class="card">
+    <ul class="tips">
+      <li><a href="https://www.pearsonpte.com/pte-academic/test-format" target="_blank" rel="noopener">Pearson PTE Academic: Test format</a> (공식, 섹션·문항별 시간)</li>
+      <li><a href="https://www.pearsonpte.com/pte-updates-2025" target="_blank" rel="noopener">Pearson: Updates to PTE Academic (2025)</a> (신규 유형 SGD·RTS)</li>
+      <li><a href="https://www.pearsonpte.com/score-guide" target="_blank" rel="noopener">Pearson: Score Guide</a> (공식 채점 기준)</li>
+      <li><a href="https://www.youtube.com/@skillspteacademic/videos" target="_blank" rel="noopener">YouTube: Skills PTE Academic</a> (팁 출처, 최신 40개 영상)</li>
+    </ul>
+    <p class="note">각 유형 카드 하단의 "출처 영상" 링크로 원본 영상을 바로 볼 수 있습니다.</p>
+  </div>
+</section>
+
+<p class="foot">마지막 업데이트 2026-12-05 · 체크·기록은 이 브라우저의 localStorage에 저장됩니다 (다른 기기와는 공유되지 않음). <button class="btn" id="resetAll" style="font-size:12px;padding:3px 8px">기록 초기화</button></p>
+</main>
+</div>
+
+<script>
+const SKILL = {S:["Speaking","sp"],W:["Writing","wr"],R:["Reading","rd"],L:["Listening","ls"]};
+const PARTS = [
+  {id:"p1", name:"Part 1 · Speaking & Writing", time:"76~84분", cls:"sp", color:"var(--sp)"},
+  {id:"p2", name:"Part 2 · Reading", time:"23~30분", cls:"rd", color:"var(--rd)"},
+  {id:"p3", name:"Part 3 · Listening", time:"31~39분", cls:"ls", color:"var(--ls)"}
+];
+const V = id => id; // video id helper
+
+const TASKS = [
+/* ---------------- PART 1 ---------------- */
+{id:"ra", abbr:"RA", en:"Read Aloud", ko:"소리 내어 읽기", part:"p1", skills:["S"], prio:1, contrib:5,
+ contribTxt:"Academic 5점 미만 (Core는 중요)",
+ facts:{"지문":"최대 60단어","준비":"30~40초","답변":"지문 길이에 따라","문항 수*":"6~7"},
+ target:"12~16초, 끝까지 일정한 리듬",
+ steps:["준비시간에 한 번 훑으며 어려운 단어 위치만 확인","평소보다 <b>약간 빠르게</b>, 처음부터 끝까지 같은 리듬으로 읽기","어려운 단어는 <b>없는 것처럼 건너뛰기</b> (2~6개 스킵해도 80~85% 일치면 만점)","마지막 부분이 흐려져도 신경 쓰지 말고 마무리"],
+ tips:["Academic에선 비중 작지만 소프트웨어가 RA로 당신의 목소리를 '파악'한다는 관점 → 대충 하지 말기","<b>PTE Core</b>는 RA 비중이 커서 3~4단어 이상 스킵 X"],
+ donts:["한두 줄만 읽고 끝내기","틀린 단어 다시 읽기(정정)","감정·억양 과하게 넣기"],
+ checks:["어려운 단어 스킵 후 흐름 유지 연습","녹음 후 모노톤·pitch 확인"],
+ videos:["nPK22Nld3nw","Vn2smssHnGI","KR1YjdL2cMQ","H2awaFKQZTY"]},
+
+{id:"rs", abbr:"RS", en:"Repeat Sentence", ko:"문장 따라 말하기", part:"p1", skills:["S","L"], prio:3, contrib:45,
+ contribTxt:"스피킹 ~15 + 리스닝 ~30",
+ facts:{"오디오":"3~9초","답변":"15초","채점*":"F5 · P5 · C3","문항 수*":"10~12"},
+ target:"긴 문장: 처음부터 60~70% 정확히 / 짧은 문장: 전부",
+ steps:["청크(구) 단위로 듣고, 기억할 수 있는 만큼만 듣기","오디오 끝~마이크 켜지기 2~3초 동안 <b>머릿속 리허설</b>","'Recording' 확인 후 <b>첫 단어부터</b> 화자 속도·쉬는 지점 그대로 말하기","기억 안 나는 뒷부분은 고민 없이 버리고 자연스럽게 끝내기"],
+ tips:["<span class='hl'>50~60% 정확히 일치 → 내용 2/3 → F·P 만점이면 사실상 만점</span>. 인식 오류 대비로 60~70% 목표","<b>9단어 이하 짧은 문장은 전부</b> 말하기. 10단어 이상일 때만 부분 전략","단어 형태 바꾸면 불일치 처리 (more→most, had→has)","첫 1~2단어를 놓쳤으면 버리고 시작 (4번째 단어부터 시작하면 불리)","억양은 따라 하지 말고 속도·끊어 읽는 지점만 모방"],
+ donts:["패러프레이즈(의미만 같게) → 0~1점","uh/um, 0.5~2초 긴 멈춤 → 유창성 0 가능","순서를 의도적으로 뒤섞기","끝에 'Today is Monday' 같은 filler → human review","첫 글자 받아쓰기 (유창성 저하)"],
+ checks:["10~15단어 문장에서 앞 60% 정확히 반복 가능","짧은 문장 100% 반복 가능","녹음해서 멈춤·더듬 없는지 확인"],
+ videos:["HJdvvrh0OsA","DMoiwfZGiIc","KR1YjdL2cMQ","UWO6jrpRQeg","89uqGJ3zoNI"]},
+
+{id:"di", abbr:"DI", en:"Describe Image", ko:"이미지 묘사", part:"p1", skills:["S"], prio:3, contrib:28,
+ contribTxt:"스피킹 25~30",
+ facts:{"준비":"25초","답변":"40초","채점*":"F5 · P5 · C6","문항 수*":"3~6"},
+ target:"23~30초 (최소 20초), 핵심 3~4개",
+ steps:["25초 동안 <b>말할 포인트 3~4개 결정</b> (최고·최저·변화·비교)","템플릿 도입부 + 축 설명(있을 때만)","정한 포인트만 말하기. 즉흥 추가 X","Overall 문장으로 마무리"],
+ tips:["Content 6점이라고 다 말해야 하는 것 아님. <span class='hl'>3포인트만으로도 C5+</span>","정답 없음 → <b>유창성이 승부</b>. 내용에 집착하면 유창성 하락","값 나열 X → 한 카테고리의 변화·비교를 한 마디 더 (예: 1950년 10%에서 2025년 50%로 증가)","표: 축 문장 생략 / 파이: 큰 순서대로 / 사진·그림: 시간대·사람·사물·색·배경"],
+ template:"The image provided is a [bar graph / table / pie chart] that gives information about [제목].\nWhile the X-axis talks about ..., the Y-axis talks about ...   ← 축 있을 때만\nFirstly, it is evident that ...\nConversely, ...\nAnother interesting point is that ...\nOverall, this image illustrates ...",
+ donts:["틀린 숫자·단어 되돌아가 정정 ('58... I mean 28')","20초 미만으로 끝내기","'beautiful colors' 같은 내용 없는 문장","긴 범용 템플릿으로 시간 채우기"],
+ checks:["25초 안에 3포인트 고르기 연습","유형별(막대·선·파이·표·지도·사진) 1개씩 연습","녹음 후 중간 멈춤 없는지 확인"],
+ videos:["UxvpagjRX5M","vlQEqEp6QNk","KR1YjdL2cMQ","89uqGJ3zoNI"]},
+
+{id:"rl", abbr:"RL", en:"Retell Lecture", ko:"강의 다시 말하기", part:"p1", skills:["S","L"], prio:2, contrib:25,
+ contribTxt:"스피킹·리스닝 각 10~15",
+ facts:{"오디오":"최대 90초 (최근 30~35초도)","준비":"10초","답변":"40초","채점*":"F5 · C6 · P5"},
+ target:"20~30초, 오디오 그대로의 문장 4~5개",
+ steps:["3~4초 듣고 → 적을 문장 결정 → 적기 (들을 땐 듣고, 쓸 땐 쓴다)","의미가 완결된 문장 4~5개(각 7~12단어)를 <b>오디오 그대로</b> 손으로 적기","짧은 템플릿으로 시작","적은 걸 <b>Read Aloud처럼 그대로 읽기</b>. 못 읽는 단어는 스킵"],
+ tips:["'중요한 내용'을 찾을 필요 없음 → <b>오디오에 있는 문장이면 아무거나 OK</b>","길고 정보 많은 오디오는 더 많이 커버해야 C6","비디오가 나오면 화면 보지 말고 듣기에 집중","펜 뚜껑 닫아두기 (잉크 마름 방지)"],
+ template:"The lecture was about ...\nIn the beginning, the speaker explained that ...\nLater, the speaker said that ...\nIn conclusion, ...",
+ donts:["단어 1~2개 적고 내 말로 재구성","키워드 10~15개 나열 → 문장 만드느라 더듬음","2~3단어 조각 나열 (human review 시 0점 위험)","말하면서 문법 고치기","40초 꽉 채우기"],
+ checks:["손 노트로 8단어 이상 문장 4개 받아적기","노트 보고 끊김 없이 읽기","30초 짧은 오디오로도 연습"],
+ videos:["1zODgYI0QFM","j1nQKyfu_Kg","26UJ-OxSA9w","KR1YjdL2cMQ","10TMW2MMdWI"]},
+
+{id:"asq", abbr:"ASQ", en:"Answer Short Question", ko:"짧은 질문 답하기", part:"p1", skills:["S","L"], prio:0, contrib:2,
+ contribTxt:"거의 없음 (더미)",
+ facts:{"오디오":"3~9초","답변":"10초","채점":"정답/오답","문항 수*":"5~6"},
+ target:"한두 단어로 즉답",
+ steps:["떠오르는 답을 바로 말하고 넘어가기"],
+ tips:["채널 기준 점수 영향 거의 없음 → 고민하는 시간이 손해"],
+ donts:["모른다고 길게 고민하기"],
+ checks:[],
+ videos:["KR1YjdL2cMQ","6sx0hU4sm48"]},
+
+{id:"sgd", abbr:"SGD", en:"Summarize Group Discussion", ko:"그룹 토론 요약", part:"p1", skills:["S","L"], prio:3, contrib:38, isNew:true,
+ contribTxt:"스피킹·리스닝 각 18~20",
+ facts:{"오디오":"최대 3분 (2분대도)","준비":"10초","답변":"2분","채점*":"F5 · C6 · P5"},
+ target:"50~80초, 7~10단어 문장 10~15개",
+ steps:["노트를 S1/S2/S3 칸으로 나누기 (화자 2명일 수도)","<b>3~5초 듣기 → 쓰기 → 반복</b> 루프로 문장 그대로 받아적기","오프닝 문장 후 노트를 순서대로 읽기","50~60초쯤 자연스럽게 마무리"],
+ tips:["화자 귀속·순서는 채점 무관 → 섞여도 OK","<span class='hl'>50초 말하고 90 / 2분 말하고 50</span> 사례 → 길이보다 내용","3분 오디오면 12~15문장, 짧으면 10~12문장","<b>손글씨 알아볼 수 있게</b> (못 읽으면 F4·C5로 하락 시연)"],
+ template:"The discussion was about [주제], and three speakers were involved in it.\nSpeaker one said that ...\nSpeaker two started by saying that ...\nSpeaker three also mentioned that ...\nOverall, ...",
+ donts:["패러프레이즈","'I cannot concentrate' 같은 짧은 조각만","말하며 문법 고치기","못 읽는 단어 추측해서 말하기","2분 다 채우려 하기"],
+ checks:["3분 오디오에서 10문장 이상 손으로 받아적기","노트 보고 1분 동안 끊김 없이 말하기","2화자 버전도 연습"],
+ videos:["sErp6WpRkEk","vXidi6ZgRuw","KR1YjdL2cMQ","aKEtKBbliqk"]},
+
+{id:"rts", abbr:"RTS", en:"Respond to a Situation", ko:"상황에 답하기", part:"p1", skills:["S"], prio:2, contrib:12, isNew:true,
+ contribTxt:"스피킹 (추정 중간)",
+ facts:{"상황 지문":"최대 60단어","준비":"짧음 (~10초)","답변":"40초","권장*":"3~4문장"},
+ target:"20~25초, 질문이 묻는 것만",
+ steps:["지문에서 ① 문제 상황 ② 내 처지 ③ 무엇을 해야 하나 파악","공손한 인사 + 상대 이름 (Hi David,)","문제 인정 → <b>질문이 요구하는 해결책</b>","마무리: 'Please let me know how you'd like to proceed.'"],
+ tips:["질문 속 단어 재활용 OK","역할(직원·학생 등)에 맞는 격식 있는 톤","길수록 실수 증가 → 40초 채우지 말기"],
+ template:"Hi [이름], I understand that [상황 요약].\nUnfortunately, [문제/이유].\nSo I would like to [해결책/요청].\nPlease let me know how you'd like to proceed.",
+ example:"Hi David, you gave me a project to submit by this Friday. Unfortunately, I'm unwell and the doctor advised two days of rest, so I'd like to request an extension. I'll submit it on Monday.",
+ donts:["질문을 그대로 읽기","배경 스토리·장황한 변명 ('밤새 일했는데...')","40초 꽉 채우기"],
+ checks:["10초 안에 해결책 1개 정하기","20~25초에 4문장으로 끝내기"],
+ videos:["89uqGJ3zoNI","KR1YjdL2cMQ","d9AQfYTx7yI","nPK22Nld3nw"]},
+
+{id:"swt", abbr:"SWT", en:"Summarize Written Text", ko:"지문 요약 (한 문장)", part:"p1", skills:["W","R"], prio:3, contrib:38,
+ contribTxt:"쓰기·리딩 각 18~20",
+ facts:{"시간":"10분","단어":"5~75 (이상적 63~73)","형식":"한 문장 (마침표 1개)","채점*":"C4 G2 V2 F1"},
+ target:"지문 전체 아이디어 커버 + 마침표 정확히 1개",
+ steps:["중요 문장 모두 표시","카테고리화 (장점 / 단점 / 대책 / 전망 등)","카테고리마다 1개씩 골라 <b>서로 다른 카테고리</b>로 구성","논리에 맞는 연결어로 이어 붙이기 (장점→단점 <i>but</i>, 대책 <i>and</i>, 결론 <i>so</i>)","단어 수 · 마침표 1개 · 숫자 속 점 확인"],
+ tips:["실험: 첫 문장 1개 = 1/4 · 앞 3문장 = 2/4 · 랜덤 4문장 = 3/4 · <span class='hl'>전체에서 조각 결합 = 4/4</span>","급할 땐 <b>처음·중간·끝에서 1문장씩</b>","단어 절약: <i>with + 명사 + -ing</i>, which절, 부가정보 삭제","문장 중간에서 자를 땐 문법적으로 끝나는 지점에서만","세미콜론 뒤는 소문자","유형: 일반 / 대화 / 시 / Q&A (Q&A는 답변 문장만 사용)","PTE Core: 25~50단어, 여러 문장 가능 (이상적 45~48)"],
+ template:"[일반]  S1, and S2; S3, but/and S4.\n        While S1, S2; S3, and S4.\n\n[대화]  While A says that ..., B explains/acknowledges that ...; both agree that ...\n\n[시]    The poem discusses [주제] by explaining that [주제문], describing [근거1] and [근거2],\n        while emphasizing that [근거3], ultimately conveying that [최종 메시지].",
+ donts:["<b>숫자·약어 속 점 복사 (1.6, U.S.) → 마침표로 인식돼 0점</b>","마침표 2개 → 0점","앞부분 연속 문장만 복붙 (장점만 3개 등)","장점·단점 지문에서 한쪽만"],
+ checks:["카테고리 방식으로 4/4 받기","대화형 템플릿 연습","시 유형 템플릿 연습","제출 전 마침표·단어수 체크 습관"],
+ videos:["7Z1KSnOLbIo","durExV__ZXU","iNbSqBn44XM","J387IjRSaqY","DUWi5ExkHSQ","UWO6jrpRQeg"]},
+
+{id:"we", abbr:"WE", en:"Write Essay", ko:"에세이", part:"p1", skills:["W"], prio:3, contrib:28,
+ contribTxt:"쓰기 26~30",
+ facts:{"시간":"20분","단어":"200~300 (권장 250~270)","형식":"4단락","채점*":"C6 SCD6 GLR6 G2 V2 Sp2 F2"},
+ target:"16~17분 작성 + 3~4분 교정",
+ steps:["<b>질문 유형 파악</b> (의견 / 장단점 / 문제-해결 / 비교 / 양쪽 논의+의견)","30초 브레인덤프 → PPP 필터 (Power · Proof · Personalizable) → 아이디어 2개 (1분 내)","본문 단락마다 <b>CWES</b>: Claim → Why → Example → So what (5~7문장)","16~17분 안에 작성 완료","3~4분 교정: 철자 → 구두점 → 문법"],
+ tips:["<span class='hl'>off-topic → 내용 0 → 나머지 항목 전부 0</span>","아이디어 2개면 충분 (단락당 1개). 장단점 4~5개 나열 X","질문의 모든 부분에 답하기 (의견 요구 시 의견 필수)","단문·중문·복문·관계절·분사구문 섞기 → GLR 상승","쉬운 단어 + 정확한 콜로케이션. 같은 단어 3~5회 반복 OK","연결어: This is because / This means / For instance / Consequently / Therefore"],
+ template:"[서론] In today's society, [주제 paraphrase]. Some people believe that ..., while others argue that ...\n       In my view, ... This essay will explore ...\n\n[본문1] To begin with, one prominent [reason/advantage] is that ... This means ...\n       For instance, ... Therefore, ...\n\n[본문2] Moreover/Despite this, ... This is due to the fact that ...\n       For example, ... As a result, ...\n\n[결론] In conclusion, while ..., it is evident that ...",
+ example:"Technology has made education more accessible to students around the world. It allows learners to access educational resources and attend classes regardless of their geographical location. For example, students who live in rural areas can enroll in online courses offered by universities in major cities. This enables them to gain valuable knowledge without spending money on travel or accommodation. Therefore, technology plays a vital role in making education more convenient.",
+ extra:{title:"자주 쓰는 콜로케이션", items:["promote equality (not create)","take action (not do)","raise awareness (not make)","play a significant role","pay attention to","distract students from","adopt / implement strict measures","experience pressure","offer benefits","concentrate on"]},
+ donts:["모든 문제에 쓰는 빈칸형 만능 템플릿","화려한 어휘 ('indispensable phenomenon that catalyzes')","철자 실수: 1개 −1점, 2개 이상 0점 + 다른 항목 연쇄 하락","구두점·단락 없이 노트처럼 쓰기 → 0점"],
+ checks:["질문 유형별 구조 5종 익히기","16분 타이머로 작성","철자 오류 0개로 교정 완료","단문·중문·복문 섞어 쓰기"],
+ videos:["iEEt35AA9JQ","5NErMU-pgfI","FCW5JgmSM00","9XeZNNgZodI","UWO6jrpRQeg"]},
+
+/* ---------------- PART 2 ---------------- */
+{id:"rwfib", abbr:"RWFIB", en:"Reading & Writing: Fill in the Blanks", ko:"드롭다운 빈칸", part:"p2", skills:["R","W"], prio:3, contrib:25,
+ contribTxt:"리딩 대량 (Core 쓰기 30+)",
+ facts:{"지문":"최대 200단어","형식":"드롭다운","권장 시간":"평균 2분 (최대 2.5분)","문항 수*":"5~6"},
+ target:"문항당 2분 이내",
+ steps:["빈칸 앞뒤로 <b>문법 숏컷</b> 먼저 적용","콜로케이션으로 교차검증","애매하면 비워두고 끝까지 읽은 뒤 돌아오기 (Bottom-up)","남은 선택지는 소거법"],
+ tips:["<b>Fusion method</b> = 문법 + 콜로케이션 + 어휘 + 문맥","'너무 뻔한' 답은 함정일 수 있음 → 한 번 더 확인","PTE Core는 문항당 최대 3분"],
+ extra:{title:"문법 숏컷 7", items:["to / 조동사 뒤 → 동사원형","has / have / had 뒤 → p.p.(V3)","현재시제 단수명사 뒤 → 동사+s","명사 앞 빈칸 → 형용사","a/an 뒤 → 단수명사 / 관사 없음 → 복수명사","소유격('s, his/her) 뒤 → 명사","접속사 없이 문장 이어질 때 → -ing 분사"]},
+ donts:["한 문항에 4분 → 마지막 RFIB 못 풂"],
+ checks:["문법 숏컷 7개 암기","콜로케이션 노트 꾸준히 추가"],
+ videos:["KaBj7Ew_pxg","vOuBVAeWaR0","kRObmNKWYyA","KR1YjdL2cMQ"]},
+
+{id:"rmcma", abbr:"R-MCM", en:"Multiple Choice, Multiple Answers", ko:"복수 선택 (리딩)", part:"p2", skills:["R"], prio:0, contrib:2,
+ contribTxt:"거의 없음 (더미)",
+ facts:{"지문":"최대 350단어","권장 시간":"즉시","채점":"오답 감점 있음","문항 수*":"1~2"},
+ target:"1개만 찍고 즉시 이동",
+ steps:["확실한 1개만 고르거나 그냥 1개 찍고 Next"],
+ tips:["시간을 RWFIB / RFIB로 돌리기"],
+ donts:["긴 지문 정독하기"], checks:[], videos:["KaBj7Ew_pxg","KR1YjdL2cMQ"]},
+
+{id:"ro", abbr:"RO", en:"Re-order Paragraphs", ko:"문단 순서 배열", part:"p2", skills:["R"], prio:1, contrib:8,
+ contribTxt:"낮음",
+ facts:{"지문":"최대 110단어","권장 시간":"30~40초 (최대 1분)","Core":"1~2분","문항 수*":"2~3"},
+ target:"30~40초 넘으면 대충 배치하고 이동",
+ steps:["첫 문장(대명사·연결어 없는 문장) 찾기","확실한 짝(대명사 → 지칭 대상)만 연결","시간 넘으면 그대로 두고 Next"],
+ tips:["Reorder를 랜덤으로 찍고도 리딩 83~84 받은 사례"],
+ donts:["3분씩 붙잡고 있기"], checks:["40초 타이머 연습"], videos:["KaBj7Ew_pxg","aKEtKBbliqk","KR1YjdL2cMQ"]},
+
+{id:"rfib", abbr:"RFIB", en:"Reading: Fill in the Blanks", ko:"드래그 빈칸", part:"p2", skills:["R"], prio:3, contrib:22,
+ contribTxt:"리딩 20~25",
+ facts:{"지문":"최대 80단어","형식":"드래그 앤 드롭","권장 시간":"1.5~2분","문항 수*":"4~5"},
+ target:"여기 도착했을 때 7.5~8분 남아 있기",
+ steps:["확실한 빈칸부터 채우기","<b>Bottom-up</b>: 모르는 빈칸은 비워두고 끝까지 읽어 문맥 확보","돌아와 남은 선택지로 소거"],
+ tips:["예: 'top ___ for the nastiest ___' → 처음엔 leaders가 끌리지만 끝까지 읽으면 <b>contenders</b>, <b>sting</b>","인내심 테스트 — 급하게 채우면 함정에 걸림"],
+ extra:{title:"영상에 나온 콜로케이션", items:["blew up online","had the world at her feet","turned upside down","steel ourselves","quiet disapproval","fierce argument","foster strong bonds","lies in","approach to","debug an error","spent their lives"]},
+ donts:["모르는 빈칸에서 멈춰 고민"], checks:["Bottom-up으로 5문항 풀기"], videos:["UWO6jrpRQeg","vOuBVAeWaR0","kRObmNKWYyA"]},
+
+{id:"rmcsa", abbr:"R-MCS", en:"Multiple Choice, Single Answer", ko:"단일 선택 (리딩)", part:"p2", skills:["R"], prio:0, contrib:2,
+ contribTxt:"거의 없음 (더미)",
+ facts:{"지문":"최대 110단어","권장 시간":"즉시","문항 수*":"1~2"},
+ target:"1개 찍고 즉시 이동",
+ steps:["1개 클릭 → Next"], tips:["상단 '14 of 17'에서 남은 게 MCSA면 실제 남은 문항은 더 적음"],
+ donts:["고민하기"], checks:[], videos:["KaBj7Ew_pxg"]},
+
+/* ---------------- PART 3 ---------------- */
+{id:"sst", abbr:"SST", en:"Summarize Spoken Text", ko:"음성 요약", part:"p3", skills:["L","W"], prio:3, contrib:25,
+ contribTxt:"쓰기 12~15 + 리스닝 10~12",
+ facts:{"오디오":"60~90초 (최근 30~40초도)","시간":"10분","단어":"50~70 (Core 20~30)","채점*":"C4 F2 G2 V2 Sp2"},
+ target:"오디오 문장 그대로 4~5개, 50~65단어",
+ steps:["<b>3~4초 듣기 → 4~6초 쓰기</b> 루프를 4~5회","적은 문장을 문법적으로 완결되게 다듬기 (몇 단어만 보태기)","50단어 미달일 때만 짧은 템플릿 추가","철자·하이픈(high-speed)·복수형 확인"],
+ tips:["SWT와 달리 '중요한 요약' 개념 없음 → <b>들은 문장이면 아무거나 OK</b>","원문 문장을 그대로 쓰면 문법도 자동으로 맞음","51단어로도 내용 4/4 가능. 70단어 꽉 채울 필요 X","확신 없는 단어·문장은 빼기"],
+ template:"The talk was about [주제].\nFirstly, the speaker said that ...",
+ donts:["<b>긴 템플릿 → 내용 4→2점</b> (쓰기 85 목표가 76~77로)","키워드만 적고 재구성","철자 실수"],
+ checks:["30초 오디오로도 50단어 만들기","루프 방식으로 4문장 받아적기"],
+ videos:["SW3_V4QteVk","pSFOIewHheI","j1nQKyfu_Kg","ro7QD4C401M","UWO6jrpRQeg"]},
+
+{id:"lmcma", abbr:"L-MCM", en:"Multiple Choice, Multiple Answers", ko:"복수 선택 (리스닝)", part:"p3", skills:["L"], prio:0, contrib:2,
+ contribTxt:"거의 없음 (더미)",
+ facts:{"오디오":"80~120초","채점":"오답 감점 있음","문항 수*":"1~2"},
+ target:"오디오 끝나면 즉시 1개 클릭 → Next",
+ steps:["오디오 중엔 Next가 비활성 → 끝나는 순간 클릭하고 이동"], tips:["아낀 시간 = WFD 시간"],
+ donts:["1분씩 고민 → WFD 못 풂 (최대 30점 손실)"], checks:[], videos:["H2awaFKQZTY","KR1YjdL2cMQ"]},
+
+{id:"lfib", abbr:"LFIB", en:"Listening: Fill in the Blanks", ko:"듣고 빈칸 타이핑", part:"p3", skills:["L","W"], prio:1, contrib:8,
+ contribTxt:"6~8",
+ facts:{"오디오":"30~60초","형식":"타이핑","문항 수*":"2~3"},
+ target:"철자 정확히",
+ steps:["빈칸 앞 단어를 미리 보고 대기","들리는 대로 짧게 적고 오디오 끝난 뒤 정리","철자 확인"],
+ tips:["철자 틀리면 오답"], donts:["오디오 끝난 뒤 오래 고민"], checks:["자주 틀리는 철자 목록 복습"], videos:["UWO6jrpRQeg","H2awaFKQZTY"]},
+
+{id:"hcs", abbr:"HCS", en:"Highlight Correct Summary", ko:"맞는 요약 고르기", part:"p3", skills:["L","R"], prio:0, contrib:2,
+ contribTxt:"거의 없음 (더미)",
+ facts:{"오디오":"30~90초","문항 수*":"1~2"},
+ target:"즉시 클릭 → Next", steps:["오디오 끝나면 1개 클릭 후 이동"], tips:[], donts:["고민하기"], checks:[], videos:["KR1YjdL2cMQ"]},
+
+{id:"lmcsa", abbr:"L-MCS", en:"Multiple Choice, Single Answer", ko:"단일 선택 (리스닝)", part:"p3", skills:["L"], prio:0, contrib:2,
+ contribTxt:"거의 없음 (더미)",
+ facts:{"오디오":"30~60초","문항 수*":"1~2"},
+ target:"즉시 클릭 → Next", steps:["오디오 끝나면 1개 클릭 후 이동"], tips:[], donts:["고민하기"], checks:[], videos:["KR1YjdL2cMQ"]},
+
+{id:"smw", abbr:"SMW", en:"Select Missing Word", ko:"빠진 단어 고르기", part:"p3", skills:["L"], prio:0, contrib:2,
+ contribTxt:"거의 없음 (더미)",
+ facts:{"오디오":"20~70초","선택지":"3~5개","문항 수*":"1~2"},
+ target:"즉시 클릭 → Next", steps:["오디오 끝나면 1개 클릭 후 이동"], tips:[], donts:["고민하기"], checks:[], videos:["KR1YjdL2cMQ"]},
+
+{id:"hiw", abbr:"HIW", en:"Highlight Incorrect Words", ko:"틀린 단어 찾기", part:"p3", skills:["L","R"], prio:2, contrib:12,
+ contribTxt:"리딩·리스닝 10~15",
+ facts:{"오디오":"15~50초","채점":"<b>오답 클릭 시 감점</b>","문항 수*":"2~3"},
+ target:"확실한 것만 클릭",
+ steps:["오디오 시작 전 커서를 첫 단어에 두기","눈으로 따라 읽으며 다른 단어만 클릭","애매하면 클릭하지 않기"],
+ tips:["감점 때문에 <b>확신 없으면 선택 X</b> (선택 안 하면 감점 없음)","포털에서 1.5배속도로 연습, 매일 팟캐스트"],
+ donts:["애매한 단어 클릭"], checks:["1.5배속도로 연습"], videos:["KaBj7Ew_pxg","KR1YjdL2cMQ","UWO6jrpRQeg"]},
+
+{id:"wfd", abbr:"WFD", en:"Write from Dictation", ko:"받아쓰기", part:"p3", skills:["L","W"], prio:3, contrib:50,
+ contribTxt:"쓰기 30~50+ (빅보스)",
+ facts:{"오디오":"3~5초 (최근 10~13단어)","형식":"타이핑","정밀도 목표":"12단어 중 11~12 → 쓰기 85","문항 수*":"3~4"},
+ target:"WFD 들어갈 때 4분 이상 남기기",
+ steps:["들으면서 동시에 <b>short notes</b> (단어마다 2~3글자. 첫 글자만 적으면 복원 어려움)","확장해서 문장 완성","<b>대안 단어 추가</b>: 단수/복수, 동사형, 관사, is/was, 대명사","마지막 문항은 <b>타이머 끝나기 전 Submit 클릭</b>"],
+ tips:["순서·대소문자·구두점 무관 → 대안 단어 덧붙여도 OK (10개 이하)","예: market markets / develop developed develops / a the / is was","작은 단어(our, the)는 놓치기 쉬움 → 추가로 보험","근본은 듣기 실력 → 매일 팟캐스트·독서"],
+ template:"the horizontal line lines the in the graph graphs indicates indicate indicated\nthere is was no change changes in the period periods",
+ donts:["리스닝 더미 문항에서 시간 낭비 → WFD 시간 부족","마지막 문항 Submit 안 누르기"],
+ checks:["3단계 방식으로 하루 15~20문항","12단어 문장 11개 이상 정확히"],
+ videos:["UWO6jrpRQeg","KR1YjdL2cMQ","bo5Gx7WZ9us","H2awaFKQZTY"]}
+];
+
+const EXAM_CHECKS = [
+ "마이크 테스트에서 녹음·재생 확인했다",
+ "pitch: 평소보다 살짝 날카롭게, 과하게 높이지 않기",
+ "스피킹: 'Recording' 표시 보고 말하기 / 3초 이상 멈추지 않기",
+ "스피킹: 틀려도 정정하지 않고 계속",
+ "긴 템플릿·filler 쓰지 않기",
+ "SWT: 마침표 1개 · 숫자 속 점 없음 확인",
+ "에세이: 질문 유형 확인 · 16~17분 작성 · 철자 교정",
+ "리딩: 안내 화면 바로 Next · RWFIB 2분 이내 · MCQ 즉시",
+ "리딩: RFIB 도착 시 7~8분 남아 있기",
+ "리스닝: 더미 문항 즉시 클릭 · HIW 애매하면 클릭 X",
+ "리스닝: WFD 진입 시 4분 이상 · 마지막 Submit 클릭",
+ "기출(repeated questions)에 의존하지 않기 · 재채점은 비추"
+];
+
+const SPELL = ["separate","occurrence","accommodate","vacuum","receipt","embarrass","definitely","privilege"];
+
+/* --------- storage --------- */
+const KEY="pteGuide.v1";
+let ST = JSON.parse(localStorage.getItem(KEY)||"{}");
+ST.checks ||= {}; ST.log ||= {}; ST.notes ||= {}; ST.open ||= {}; ST.wrong ||= []; ST.nb ||= [];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(ST));
+
+const esc = s => s; // content is authored here; HTML allowed intentionally
+const stars = n => n===0 ? '<span class="note">더미</span>' : '★'.repeat(n)+'<span style="opacity:.25">'+'★'.repeat(3-n)+'</span>';
+const skillPills = arr => arr.map(k=>`<span class="pill ${SKILL[k][1]}">${SKILL[k][0]}</span>`).join(" ");
+const partOf = id => PARTS.find(p=>p.id===id);
+const ytLink = id => `<a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${id}</a>`;
+const daysAgo = d => { if(!d) return null; const n=Math.floor((Date.now()-new Date(d))/864e5); return n; };
+
+/* --------- render overview --------- */
+document.getElementById("parts").innerHTML = PARTS.map(p=>{
+  const items = TASKS.filter(t=>t.part===p.id);
+  return `<div class="card part" style="border-top-color:${p.color}">
+    <h3>${p.name}</h3><div class="t">⏱ ${p.time} · ${items.length}유형</div>
+    <ul>${items.map(t=>`<li><a href="#${t.id}"><b>${t.abbr}${t.isNew?' 🆕':''}</b><span>${t.ko}</span></a></li>`).join("")}</ul></div>`;
+}).join("");
+
+const sorted=[...TASKS].sort((a,b)=>b.contrib-a.contrib);
+const max=sorted[0].contrib;
+document.getElementById("priList").innerHTML = sorted.map(t=>{
+  const segs=t.skills.map(k=>`<i style="width:${(t.contrib/max*100)/t.skills.length}%;background:var(--${SKILL[k][1]})"></i>`).join("");
+  return `<div class="pri-row"><a href="#${t.id}">${t.abbr} <span class="note">${t.ko}</span></a><div class="pri-bar">${segs}</div><div class="v">${t.contribTxt}</div></div>`;
+}).join("") + `<p class="note" style="margin:10px 0 0">막대 색 = 점수가 반영되는 영역. 값은 채널 추정치라 대략적인 비교용입니다.</p>`;
+
+/* --------- sidebar --------- */
+document.getElementById("side").innerHTML =
+ `<h4>내 공부</h4><a href="#wrong"><span>📝 오답노트</span><span class="d" id="sd-wrong"></span></a><a href="#notebook"><span>✏️ 필기 노트</span><span class="d" id="sd-nb"></span></a><a href="#backup">💾 백업</a><h4>개요</h4><a href="#structure">🧭 시험 구조</a><a href="#priority">🎯 우선순위</a><a href="#top10">🔥 핵심 10</a><a href="#voice">🎙️ 스피킹 공통</a>` +
+ PARTS.map(p=>`<h4>${p.name.split("·")[1]}</h4>`+TASKS.filter(t=>t.part===p.id).map(t=>
+   `<a href="#${t.id}"><span><span class="dot" style="background:var(--${SKILL[t.skills[0]][1]})"></span>${t.abbr}${t.isNew?' 🆕':''}</span><span class="d" id="sd-${t.id}"></span></a>`).join("")).join("") +
+ `<h4>마무리</h4><a href="#traps">⚠️ 시험 당일</a><a href="#routine">📅 공부 루틴</a><a href="#refs">📚 참고 자료</a>`;
+
+/* --------- task cards --------- */
+function checkHTML(key,text){
+  const on=!!ST.checks[key];
+  return `<label class="${on?'done':''}"><input type="checkbox" data-ck="${key}" ${on?'checked':''}><span>${text}</span></label>`;
+}
+const tasksEl=document.getElementById("tasks");
+tasksEl.innerHTML = PARTS.map(p=>{
+  const items=TASKS.filter(t=>t.part===p.id);
+  return `<h2 id="${p.id}"><span class="pill ${p.cls}">${p.time}</span>${p.name}</h2>` + items.map(t=>{
+    const open = ST.open[t.id]!==undefined ? ST.open[t.id] : t.prio>=2;
+    const facts=Object.entries(t.facts).map(([k,v])=>`<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("")
+      + `<div class="fact" style="background:var(--ok-bg)"><span class="k">🎯 목표</span><span class="v">${t.target}</span></div>`;
+    const tpl = t.template ? `<div class="blk"><h5>🧩 템플릿 / 예시 구조</h5><pre class="tpl">${t.template}<button class="copy">복사</button></pre></div>` : "";
+    const ex = t.example ? `<div class="blk"><h5>💬 예시 답안</h5><pre class="tpl">${t.example}<button class="copy">복사</button></pre></div>` : "";
+    const extra = t.extra ? `<div class="blk"><h5>📎 ${t.extra.title}</h5><div style="display:flex;flex-wrap:wrap;gap:6px">${t.extra.items.map(i=>`<span class="pill" style="background:var(--soft);font-weight:500">${i}</span>`).join("")}</div></div>` : "";
+    const checks = t.checks.length ? `<div class="blk checks"><h5>✅ 할 수 있게 되면 체크</h5>${t.checks.map((c,i)=>checkHTML(t.id+":"+i,c)).join("")}</div>` : "";
+    return `<article class="card task ${open?'':'closed'}" id="${t.id}" data-search="${(t.abbr+' '+t.en+' '+t.ko).toLowerCase()}">
+      <div class="task-h" data-toggle="${t.id}">
+        <span class="abbr ${SKILL[t.skills[0]][1]}">${t.abbr}</span>
+        <div class="nm"><b>${t.ko}${t.isNew?' <span class="pill" style="background:var(--gold);color:#fff">2025 신규</span>':''}</b><span>${t.en}</span></div>
+        <div>${skillPills(t.skills)}</div>
+        <div class="stars" title="중요도">${stars(t.prio)}</div>
+        <span class="chev">▼</span>
+      </div>
+      <div class="task-b">
+        <div class="facts">${facts}</div>
+        <div class="two">
+          <div class="blk" style="margin:0"><h5>🪜 푸는 순서</h5><ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+          <div class="blk" style="margin:0">${t.tips.length?`<h5>💡 핵심 팁</h5><ul class="tips">${t.tips.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}</div>
+        </div>
+        ${tpl}${ex}${extra}
+        <div class="two" style="margin-top:14px">
+          <div class="dont"><h5>❌ 하지 말 것</h5><ul>${t.donts.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+          <div>${checks}</div>
+        </div>
+        <div class="log">
+          <button data-log="${t.id}">✍️ 오늘 연습함</button>
+          <span id="lg-${t.id}"></span><a class="cardlink" href="#wrong" data-wfilter="${t.id}" id="wc-${t.id}"></a><button class="mini" data-wadd="${t.id}">+ 이 유형 오답 추가</button>
+          <textarea data-note="${t.id}" placeholder="내 메모: 약점, 자주 틀리는 것, 모의고사 점수 등">${ST.notes[t.id]||""}</textarea>
+          <div class="vids">출처 영상: ${t.videos.map(ytLink).join(" · ")}</div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}).join("") +
+ `<div class="card" style="margin-top:18px"><h3 style="margin:0 0 8px;font-size:16px">✏️ 자주 틀리는 철자 (에세이·SST·WFD)</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">${SPELL.map(w=>`<span class="pill" style="background:var(--soft);font-size:14px;font-weight:600">${w}</span>`).join("")}</div></div>
+  <p class="note">* 표시 = Pearson 비공개 항목. 대비 업계에서 흔히 쓰는 범위나 채널 추정치입니다.</p>`;
+
+document.getElementById("examChecks").innerHTML = EXAM_CHECKS.map((c,i)=>checkHTML("exam:"+i,c)).join("") +
+  `<p class="note" style="margin:8px 0 0"><button class="btn" id="resetExam" style="font-size:12px;padding:3px 8px">체크 해제 (다음 시험용)</button></p>`;
+
+/* --------- dynamic bits --------- */
+function renderLog(id){
+  const l=ST.log[id]; const el=document.getElementById("lg-"+id); const sd=document.getElementById("sd-"+id);
+  if(!l){el.textContent="아직 기록 없음"; sd.textContent=""; return;}
+  const d=daysAgo(l.last);
+  el.textContent=`총 ${l.count}회 · 마지막 ${d===0?"오늘":d+"일 전"}`;
+  sd.textContent = d===0 ? "✓" : d+"일";
+}
+TASKS.forEach(t=>renderLog(t.id));
+
+function renderProgress(){
+  const keys=[...TASKS.flatMap(t=>t.checks.map((_,i)=>t.id+":"+i))];
+  const done=keys.filter(k=>ST.checks[k]).length;
+  const pct=keys.length?Math.round(done/keys.length*100):0;
+  document.getElementById("progTxt").textContent=`체크 ${done}/${keys.length} · ${pct}%`;
+  document.getElementById("progBar").style.width=pct+"%";
+}
+renderProgress();
+
+document.addEventListener("change",e=>{
+  const ck=e.target.dataset.ck;
+  if(ck){ ST.checks[ck]=e.target.checked; e.target.closest("label").classList.toggle("done",e.target.checked); save(); renderProgress(); }
+});
+document.addEventListener("input",e=>{
+  const n=e.target.dataset.note; if(n!==undefined){ ST.notes[n]=e.target.value; save(); }
+});
+document.addEventListener("click",e=>{
+  const tg=e.target.closest("[data-toggle]");
+  if(tg){ const card=document.getElementById(tg.dataset.toggle); card.classList.toggle("closed"); ST.open[card.id]=!card.classList.contains("closed"); save(); return; }
+  const lg=e.target.dataset.log;
+  if(lg){ const today=new Date().toISOString().slice(0,10); const l=ST.log[lg]||{count:0};
+    l.count++; l.last=today; ST.log[lg]=l; save(); renderLog(lg); e.target.textContent="✅ 기록됨"; setTimeout(()=>e.target.textContent="✍️ 오늘 연습함",1200); return; }
+  if(e.target.classList.contains("copy")){
+    const pre=e.target.parentElement; const txt=pre.firstChild.textContent;
+    navigator.clipboard?.writeText(txt).then(()=>{e.target.textContent="복사됨";setTimeout(()=>e.target.textContent="복사",1000)});
+  }
+});
+document.getElementById("expandAll").onclick=()=>document.querySelectorAll(".task").forEach(c=>{c.classList.remove("closed");ST.open[c.id]=true;save();});
+document.getElementById("collapseAll").onclick=()=>document.querySelectorAll(".task").forEach(c=>{c.classList.add("closed");ST.open[c.id]=false;save();});
+document.getElementById("resetExam").onclick=()=>{EXAM_CHECKS.forEach((_,i)=>delete ST.checks["exam:"+i]);save();location.reload();};
+document.getElementById("resetAll").onclick=()=>{ if(confirm("체크·연습 기록·메모·오답노트·필기를 모두 지울까요? 되돌릴 수 없습니다. (먼저 백업을 권장)")){localStorage.removeItem(KEY);location.reload();} };
+
+/* today recommendation: important tasks least recently practiced */
+document.getElementById("todayBtn").onclick=()=>{
+  const cand=TASKS.filter(t=>t.prio>=2).map(t=>{const l=ST.log[t.id]; const d=l?daysAgo(l.last):999; return {t,d,score:d*(t.prio)};})
+    .sort((a,b)=>b.score-a.score).slice(0,4);
+  document.getElementById("todayBox").innerHTML=`<div class="card" style="margin-top:12px"><b>🎯 오늘 추천</b> <span class="note">(중요도 높고 오래 안 한 순서)</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${cand.map(c=>`<a class="pill ${SKILL[c.t.skills[0]][1]}" style="font-size:14px;padding:5px 12px;text-decoration:none" href="#${c.t.id}">${c.t.abbr} · ${c.d===999?"기록 없음":c.d===0?"오늘 함":c.d+"일 전"}</a>`).join("")}</div>
+    <p class="note" style="margin:8px 0 0">추천 + 매일 루틴(WFD·RS·팟캐스트) 병행. 연습 후 카드의 "오늘 연습함"을 누르세요.</p></div>`;
+};
+
+/* ================= 오답노트 ================= */
+const h = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TAGS=["철자","문법","콜로케이션","어휘","문맥 파악","듣기 놓침","노트 테이킹","시간 부족","유창성/더듬음","발음/pitch","내용 누락","형식(단어수·마침표)","단순 실수","기타"];
+const taskById = id => TASKS.find(t=>t.id===id);
+const today = () => { const d=new Date(); return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const taskOpts = TASKS.map(t=>`<option value="${t.id}">${t.abbr} · ${t.ko}</option>`).join("");
+const $ = id => document.getElementById(id);
+
+$("wnTask").innerHTML = taskOpts;
+$("fTask").innerHTML += taskOpts;
+$("fTag").innerHTML += TAGS.map(t=>`<option>${t}</option>`).join("");
+$("wnDate").value = today();
+let pickTags = new Set(), editingId = null;
+function renderTagPick(){ $("wnTags").innerHTML = TAGS.map(t=>`<button type="button" data-tag="${t}" class="${pickTags.has(t)?'on':''}">${t}</button>`).join(""); }
+renderTagPick();
+
+function resetForm(){
+  ["wnSrc","wnQ","wnMine","wnRight","wnLesson"].forEach(i=>$(i).value="");
+  $("wnDate").value=today(); pickTags=new Set(); renderTagPick();
+  editingId=null; $("wnSubmit").textContent="+ 오답 추가"; $("wnCancel").style.display="none";
+}
+$("wnForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const item={task:$("wnTask").value,date:$("wnDate").value||today(),src:$("wnSrc").value.trim(),q:$("wnQ").value.trim(),
+    mine:$("wnMine").value.trim(),right:$("wnRight").value.trim(),lesson:$("wnLesson").value.trim(),tags:[...pickTags]};
+  if(!item.q){ $("wnMsg").textContent="문제/상황을 적어주세요."; return; }
+  if(editingId){ Object.assign(ST.wrong.find(w=>w.id===editingId),item); $("wnMsg").textContent="수정했습니다."; }
+  else { ST.wrong.push({id:uid(),done:false,reviews:0,created:Date.now(),...item}); $("wnMsg").textContent="추가했습니다."; }
+  save(); resetForm(); renderWrong(); setTimeout(()=>$("wnMsg").textContent="",1500);
+});
+$("wnCancel").onclick=resetForm;
+["fTask","fTag","fState","fText"].forEach(i=>$(i).addEventListener("input",renderWrong));
+
+function renderWrong(){
+  const fT=$("fTask").value, fG=$("fTag").value, fS=$("fState").value, fX=$("fText").value.trim().toLowerCase();
+  const list=ST.wrong.filter(w=>(!fT||w.task===fT)&&(!fG||w.tags.includes(fG))&&(!fS||(fS==="done")===!!w.done)
+      &&(!fX||[w.q,w.mine,w.right,w.lesson,w.src].join(" ").toLowerCase().includes(fX)))
+    .sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.created-a.created);
+  $("wnCount").textContent=`${list.length}개 표시 · 전체 ${ST.wrong.length}개`;
+  $("wnList").innerHTML = list.length ? list.map(w=>{
+    const t=taskById(w.task)||{abbr:"?",ko:"",skills:["S"]}; const c=SKILL[t.skills[0]][1];
+    const row=(k,v,cls="")=>v?`<dt>${k}</dt><dd class="${cls}">${h(v)}</dd>`:"";
+    return `<div class="wn ${w.done?'ok':''}" style="border-left-color:var(--${c})">
+      <div class="wn-h"><a class="pill ${c}" href="#${t.id}" style="text-decoration:none">${t.abbr}</a><span class="date">${h(w.date)}${w.src?" · "+h(w.src):""}</span>
+        ${w.tags.map(g=>`<span class="pill" style="background:var(--soft);font-weight:500">${h(g)}</span>`).join("")}
+        <span class="sp2"></span>
+        <button class="mini" data-wdone="${w.id}">${w.done?"↩︎ 다시 복습 필요":"✅ 복습 완료"}</button>
+        <button class="mini" data-wrev="${w.id}" title="다시 풀어봤으면 누르기">🔁 다시 풂 ${w.reviews||0}</button>
+        <button class="mini" data-wedit="${w.id}">수정</button>
+        <button class="mini" data-wdel="${w.id}">삭제</button></div>
+      <dl class="wn-g">${row("문제",w.q)}${row("내 답",w.mine,"bad")}${row("정답",w.right,"good")}${row("배운 점",w.lesson)}</dl></div>`;
+  }).join("") : `<p class="note">${ST.wrong.length?"조건에 맞는 오답이 없습니다.":"아직 오답이 없습니다. 위에서 첫 오답을 추가해 보세요."}</p>`;
+  // 원인 통계 (복습 필요만)
+  const todo=ST.wrong.filter(w=>!w.done), cnt={};
+  todo.forEach(w=>w.tags.forEach(g=>cnt[g]=(cnt[g]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  $("wnStat").innerHTML = top.length ? `<span class="note">복습 필요한 오답의 원인:</span>`+top.map(([g,n])=>`<button class="mini" data-ftag="${h(g)}">${h(g)} ${n}</button>`).join("") : "";
+  // 카드·사이드바 카운트
+  TASKS.forEach(t=>{ const n=todo.filter(w=>w.task===t.id).length; const el=$("wc-"+t.id); if(el) el.textContent=n?`📝 복습할 오답 ${n}개`:""; });
+  $("sd-wrong").textContent = todo.length ? todo.length : "";
+}
+renderWrong();
+
+/* ================= 필기 노트 ================= */
+let curNb = ST.nb.length ? [...ST.nb].sort((a,b)=>b.updated-a.updated)[0].id : null;
+const fmtTime = ms => { const d=new Date(ms); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
+function renderNbList(){
+  const arr=[...ST.nb].sort((a,b)=>b.updated-a.updated);
+  $("nbList").innerHTML = arr.length ? arr.map(n=>{const t=taskById(n.task);
+    return `<div data-nb="${n.id}" class="${n.id===curNb?'on':''}">${h(n.title||"제목 없음")}<small>${t?t.abbr+" · ":""}${fmtTime(n.updated)}</small></div>`;}).join("")
+    : `<p class="note">노트가 없습니다.</p>`;
+  $("sd-nb").textContent = ST.nb.length || "";
+}
+function renderNbEd(){
+  const n=ST.nb.find(x=>x.id===curNb);
+  if(!n){ $("nbEd").innerHTML=`<p class="note" style="margin:auto">왼쪽에서 노트를 고르거나 "+ 새 노트"를 누르세요.<br>예: 콜로케이션 모음, 에세이 아이디어, RTS 표현, 강의 필기</p>`; return; }
+  $("nbEd").innerHTML=`<input id="nbTitle" placeholder="제목" value="${h(n.title)}">
+    <div class="row"><select id="nbTask"><option value="">유형 연결 없음</option>${taskOpts}</select>
+      <span class="note" id="nbSaved">저장됨 · ${fmtTime(n.updated)}</span><span style="flex:1"></span>
+      <button class="mini" id="nbDel">노트 삭제</button></div>
+    <textarea id="nbBody" placeholder="자유롭게 필기하세요. 자동 저장됩니다.">${h(n.body)}</textarea>`;
+  $("nbTask").value=n.task||"";
+  const upd=()=>{ n.title=$("nbTitle").value; n.body=$("nbBody").value; n.task=$("nbTask").value; n.updated=Date.now(); save();
+    $("nbSaved").textContent="저장됨 · "+fmtTime(n.updated); renderNbList(); };
+  $("nbTitle").addEventListener("input",upd); $("nbBody").addEventListener("input",upd); $("nbTask").addEventListener("change",upd);
+  $("nbDel").onclick=()=>{ if(confirm(`"${n.title||"제목 없음"}" 노트를 삭제할까요? 되돌릴 수 없습니다.`)){ ST.nb=ST.nb.filter(x=>x.id!==n.id); curNb=ST.nb[0]?.id||null; save(); renderNbList(); renderNbEd(); } };
+}
+$("nbNew").onclick=()=>{ const n={id:uid(),title:"",body:"",task:"",updated:Date.now()}; ST.nb.push(n); curNb=n.id; save(); renderNbList(); renderNbEd(); $("nbTitle").focus(); };
+renderNbList(); renderNbEd();
+
+/* 오답노트·필기 클릭 처리 */
+document.addEventListener("click",e=>{
+  const d=e.target.dataset||{};
+  if(d.tag){ pickTags.has(d.tag)?pickTags.delete(d.tag):pickTags.add(d.tag); renderTagPick(); return; }
+  if(d.ftag){ $("fTag").value=d.ftag; renderWrong(); return; }
+  const w=id=>ST.wrong.find(x=>x.id===id);
+  if(d.wdone){ const x=w(d.wdone); x.done=!x.done; save(); renderWrong(); return; }
+  if(d.wrev){ const x=w(d.wrev); x.reviews=(x.reviews||0)+1; x.lastReview=today(); save(); renderWrong(); return; }
+  if(d.wdel){ if(confirm("이 오답을 삭제할까요? 되돌릴 수 없습니다.")){ ST.wrong=ST.wrong.filter(x=>x.id!==d.wdel); save(); renderWrong(); } return; }
+  if(d.wedit){ const x=w(d.wedit); editingId=x.id;
+    $("wnTask").value=x.task; $("wnDate").value=x.date; $("wnSrc").value=x.src||""; $("wnQ").value=x.q; $("wnMine").value=x.mine||"";
+    $("wnRight").value=x.right||""; $("wnLesson").value=x.lesson||""; pickTags=new Set(x.tags); renderTagPick();
+    $("wnSubmit").textContent="수정 저장"; $("wnCancel").style.display=""; $("wrong").scrollIntoView(); return; }
+  if(d.wadd){ e.preventDefault(); resetForm(); $("wnTask").value=d.wadd; $("wrong").scrollIntoView(); $("wnQ").focus(); return; }
+  if(d.wfilter){ $("fTask").value=d.wfilter; $("fState").value=""; renderWrong(); return; }
+  const nb=e.target.closest("[data-nb]"); if(nb){ curNb=nb.dataset.nb; renderNbList(); renderNbEd(); }
+});
+
+/* ================= 백업 ================= */
+function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+$("exportBtn").onclick=()=>download(`pte-guide-backup-${today()}.json`,JSON.stringify(ST,null,2),"application/json");
+$("importFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  f.text().then(txt=>{ let d; try{ d=JSON.parse(txt);}catch{ alert("백업 파일을 읽을 수 없습니다."); return; }
+    if(!d||typeof d!=="object"||!("checks" in d)){ alert("이 가이드의 백업 파일이 아닙니다."); return; }
+    if(confirm(`백업을 불러오면 지금 브라우저의 기록을 덮어씁니다.\n(오답 ${(d.wrong||[]).length}개, 노트 ${(d.nb||[]).length}개)\n계속할까요?`)){ localStorage.setItem(KEY,JSON.stringify(d)); location.reload(); } });
+};
+$("exportMd").onclick=()=>{
+  let md=`# PTE 오답노트 & 필기 (${today()})\n\n## 오답노트\n`;
+  [...ST.wrong].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).forEach(w=>{ const t=taskById(w.task);
+    md+=`\n### [${t?t.abbr:"?"}] ${w.date}${w.src?" · "+w.src:""}${w.done?" ✅":""}\n`+(w.tags.length?`- 원인: ${w.tags.join(", ")}\n`:"")+
+      `- 문제: ${w.q}\n`+(w.mine?`- 내 답: ${w.mine}\n`:"")+(w.right?`- 정답: ${w.right}\n`:"")+(w.lesson?`- 배운 점: ${w.lesson}\n`:""); });
+  md+=`\n## 필기 노트\n`;
+  ST.nb.forEach(n=>{ const t=taskById(n.task); md+=`\n### ${n.title||"제목 없음"}${t?" ("+t.abbr+")":""}\n\n${n.body}\n`; });
+  download(`pte-notes-${today()}.md`,md,"text/markdown");
+};
+
+/* search */
+const q=document.getElementById("q");
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase();
+  document.querySelectorAll(".task").forEach(c=>{
+    c.querySelectorAll("mark").forEach(m=>m.replaceWith(m.textContent));
+    if(!v){c.classList.remove("hidden");return;}
+    const hit=c.textContent.toLowerCase().includes(v)||c.dataset.search.includes(v);
+    c.classList.toggle("hidden",!hit);
+    if(hit){c.classList.remove("closed");}
+  });
+});
+</script>
+</body>
+</html>

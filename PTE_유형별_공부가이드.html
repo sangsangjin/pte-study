@@ -4,365 +4,356 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PTE Academic 유형별 공부 가이드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
-  --bg:#f6f7fb; --card:#fff; --text:#1d2433; --muted:#667085; --line:#e4e7ee; --soft:#f1f3f8;
-  --sp:#e8590c; --sp-bg:#fff1e8;
-  --wr:#1c7ed6; --wr-bg:#e7f3ff;
-  --rd:#2b8a3e; --rd-bg:#e9f8ec;
-  --ls:#7048e8; --ls-bg:#f0ebff;
-  --warn:#c92a2a; --warn-bg:#fff0f0; --ok:#2b8a3e; --ok-bg:#ebfbee; --gold:#f08c00;
-  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.08);
+  --bg:#f7f7f8; --card:#fff; --text:#1c1c21; --sub:#3f3f46; --muted:#8a8a93; --line:#e7e7ea; --soft:#f2f2f4;
+  --accent:#4f46e5; --accent-soft:#eef0ff;
+  --sp:#e8590c; --wr:#2563eb; --rd:#16a34a; --ls:#9333ea;
+  --bad:#dc2626; --good:#15803d; --hl:#fff3c4;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0f1218;--card:#171b24;--text:#e6e9ef;--muted:#98a2b3;--line:#2a303c;--soft:#1f2430;
-  --sp-bg:#3a2214;--wr-bg:#132a40;--rd-bg:#15301c;--ls-bg:#251b45;--warn-bg:#3a1616;--ok-bg:#15301c;
-  --shadow:none}
+  :root{--bg:#111114;--card:#18181c;--text:#ececf1;--sub:#c9c9d1;--muted:#8b8b96;--line:#2a2a31;--soft:#202027;
+  --accent:#8b85ff;--accent-soft:#25234a;--hl:#4a3d0f}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip}
 a{color:inherit}
+b,strong{font-weight:650}
 code,pre{font-family:"SF Mono",Menlo,Consolas,monospace}
+button,input,select,textarea{font:inherit;color:inherit}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line)}
-.top-in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center}
-.brand{font-weight:800;font-size:17px;white-space:nowrap}
-.brand small{font-weight:500;color:var(--muted);margin-left:6px}
-.search{flex:1;max-width:420px;position:relative}
-.search input{width:100%;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px}
-.search span{position:absolute;left:11px;top:8px;color:var(--muted)}
-.prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
-.bar{width:120px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wr),var(--ls));width:0;transition:width .3s}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:24px}
+.brand{font-weight:750;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.tabs{display:flex;gap:2px;height:100%;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;gap:6px;padding:0 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--text)}
+.tabs a.on{color:var(--text);border-bottom-color:var(--text)}
+.tabs .cnt{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:0 7px;line-height:20px}
+.tabs .cnt:empty{display:none}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{width:90px;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+@media (max-width:760px){.top-in{gap:12px;padding:0 14px}.brand{display:none}.top-r .bar,#syncTxt{display:none}}
 
-.layout{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:230px 1fr;gap:24px}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.side{display:none}.prog .bar{width:70px}.brand small{display:none}}
-
-/* sidebar */
-.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
-.side h4{margin:16px 0 6px;font-size:12px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
-.side a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;padding:5px 10px;border-radius:8px;font-size:13.5px}
-.side a:hover{background:var(--soft)}
-.side a .d{font-size:11px;color:var(--muted)}
-.side .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px}
-
-/* generic */
-h1{font-size:28px;margin:4px 0 6px;letter-spacing:-.02em}
-h2{font-size:22px;margin:36px 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-h2 .pill{font-size:12px}
-.lead{color:var(--muted);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+/* views */
+.view{display:none;max-width:1120px;margin:0 auto;padding:36px 20px 80px}
+.view.on{display:block}
+.narrow{max-width:760px;margin:0 auto}
+h1{font-size:30px;line-height:1.3;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.015em;margin:56px 0 16px}
+h3{font-size:17px;margin:0 0 10px}
+.lead{color:var(--sub);margin:0 0 18px}
+.note{font-size:13px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+@media (max-width:600px){.box{padding:18px}}
 .grid{display:grid;gap:14px}
-.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
-@media (max-width:560px){.g3,.g4{grid-template-columns:1fr}}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap}
-.sp{color:var(--sp);background:var(--sp-bg)} .wr{color:var(--wr);background:var(--wr-bg)}
-.rd{color:var(--rd);background:var(--rd-bg)} .ls{color:var(--ls);background:var(--ls-bg)}
-.note{font-size:12.5px;color:var(--muted)}
-.disclaimer{border-left:4px solid var(--gold);background:var(--soft);padding:10px 14px;border-radius:8px;font-size:13.5px;margin:12px 0}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+.aside{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--sub);font-size:14px;margin:14px 0}
+.btn{font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:38px}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--text);color:var(--card);border-color:var(--text)}
+.btn.primary:hover{opacity:.88}
+.mini{font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--sub)}
+.mini:hover{background:var(--soft)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.sk{font-size:13px;color:var(--muted)}
+ul.clean,ol.clean{margin:0;padding-left:20px} ul.clean li,ol.clean li{margin:6px 0}
+.hl{background:var(--hl);padding:0 2px;border-radius:3px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
 
-/* overview parts */
-.part{border-top:5px solid}
-.part h3{margin:0 0 2px;font-size:17px}
-.part .t{font-size:13px;color:var(--muted);margin-bottom:10px}
-.part ul{margin:0;padding-left:0;list-style:none}
-.part li a{display:flex;justify-content:space-between;text-decoration:none;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}
-.part li a:hover b{text-decoration:underline}
+/* home */
+.today{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.today a{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font-size:14px}
+.today a:hover{border-color:var(--text)}
+.today small{color:var(--muted)}
+.part h3{display:flex;justify-content:space-between;align-items:baseline}
+.part h3 span{font-size:13px;color:var(--muted);font-weight:500}
+.part a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.part a b{width:56px;font-size:13px;color:var(--sub)}
+.part a:hover span{text-decoration:underline}
+.pri-row{display:grid;grid-template-columns:64px minmax(0,1fr) 150px;gap:14px;align-items:center;padding:6px 0;font-size:14px;text-decoration:none}
+.pri-row b{font-size:13px}
+.pri-bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.pri-bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.pri-row .v{font-size:13px;color:var(--muted);text-align:right}
+.pri-row:hover b{text-decoration:underline}
+@media (max-width:600px){.pri-row{grid-template-columns:56px minmax(0,1fr)}.pri-row .v{display:none}}
+.core{margin:0;padding:0;list-style:none;counter-reset:n}
+.core li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-top:1px solid var(--line)}
+.core li:first-child{border-top:0}
+.core li::before{content:counter(n);font-weight:700;color:var(--muted);font-size:15px}
 
-/* priority */
-.pri-row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
-.pri-row a{text-decoration:none;font-weight:600}
-.pri-bar{height:14px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex}
-.pri-bar i{display:block;height:100%}
-.pri-row .v{font-size:12.5px;color:var(--muted);text-align:right}
-@media (max-width:560px){.pri-row{grid-template-columns:100px 1fr 70px}}
+/* tasks master-detail */
+.md{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:900px){.md{grid-template-columns:1fr;gap:20px}}
+.tlist{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+@media (max-width:900px){.tlist{position:static;max-height:none}}
+.tlist input{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px;margin-bottom:10px}
+.tlist h4{font-size:12px;color:var(--muted);font-weight:600;margin:16px 4px 4px}
+.ti{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:14.5px}
+.ti:hover{background:var(--soft)}
+.ti.on{background:var(--card);box-shadow:0 0 0 1px var(--line);font-weight:650}
+.ti b{width:50px;font-size:13px;flex:none}
+.ti .ko{flex:1;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti .meta{font-size:11.5px;color:var(--muted)}
+.ti.dim{opacity:.55}
+@media (max-width:900px){.tgroup{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}.ti .meta{display:none}}
 
-/* top 10 */
-.top10{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:760px){.top10{grid-template-columns:1fr}}
-.top10 li{counter-increment:n;position:relative;padding:12px 14px 12px 48px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px}
-.top10 li::before{content:counter(n);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;
-  background:var(--text);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center}
-
-/* task card */
-.task{margin:18px 0;padding:0;overflow:hidden}
-.task-h{padding:16px 20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
-.abbr{font-weight:800;font-size:15px;padding:6px 10px;border-radius:10px;min-width:56px;text-align:center}
-.task-h .nm{flex:1;min-width:200px}
-.task-h .nm b{font-size:17px;display:block;line-height:1.3}
-.task-h .nm span{color:var(--muted);font-size:13px}
-.stars{color:var(--gold);letter-spacing:1px;font-size:14px}
-.chev{transition:transform .2s;color:var(--muted)}
-.task.closed .chev{transform:rotate(-90deg)}
-.task.closed .task-b{display:none}
-.task-b{padding:16px 20px 20px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
-.fact{background:var(--soft);border-radius:10px;padding:8px 11px}
-.fact .k{font-size:11.5px;color:var(--muted);display:block}
-.fact .v{font-size:14px;font-weight:600}
-.blk{margin:14px 0 0}
-.blk h5{margin:0 0 6px;font-size:13px;letter-spacing:.02em;color:var(--muted);display:flex;align-items:center;gap:6px}
-.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;position:relative;padding:4px 0 4px 30px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:6px;font-size:12px;font-weight:700;display:grid;place-items:center;background:var(--soft)}
-.tips{margin:0;padding-left:18px} .tips li{margin:3px 0}
-.dont{background:var(--warn-bg);border-radius:10px;padding:10px 14px}
-.dont h5{color:var(--warn)}
-.dont ul{margin:0;padding-left:18px} .dont li{margin:2px 0}
-.tpl{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;line-height:1.65;margin:0}
-.copy{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
-.checks label{display:flex;gap:9px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14px}
-.checks input{margin-top:4px;width:16px;height:16px;accent-color:var(--ok)}
+.task{display:none}
+.task.on{display:block}
+.t-part{font-size:13px;color:var(--muted);margin-bottom:6px}
+.t-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.t-title .ab{font-size:15px;color:var(--muted);font-weight:700}
+.t-en{color:var(--muted);font-size:15px;margin-bottom:14px}
+.t-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--sub);margin-bottom:24px;align-items:center}
+.t-meta span{display:inline-flex;align-items:center;gap:6px}
+.tag-new{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:99px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.fact{padding:12px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.fact .k{display:block;font-size:12.5px;color:var(--muted)}
+.fact .v{font-size:15px;font-weight:600}
+.goal{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--accent-soft);font-size:15px}
+.goal b{color:var(--accent);margin-right:8px}
+.sec{margin-top:34px}
+.sec h3{font-size:15px;color:var(--text);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 36px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:700;display:grid;place-items:center;background:var(--text);color:var(--card)}
+.tips{margin:0;padding-left:20px}.tips li{margin:7px 0}
+.dont{margin:0;padding:0;list-style:none}
+.dont li{position:relative;padding:5px 0 5px 26px}
+.dont li::before{content:"✕";position:absolute;left:2px;top:5px;color:var(--bad);font-weight:700;font-size:13px}
+.tpl{position:relative;background:var(--soft);border-radius:12px;padding:16px 18px;white-space:pre-wrap;font-size:14px;line-height:1.75;margin:0;overflow-x:auto}
+.copy{position:absolute;top:10px;right:10px;font-size:12px;padding:3px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--sub)}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:15px}
+.checks input{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:none}
 .checks label.done span{color:var(--muted);text-decoration:line-through}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
-.log{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
-.log button,.btn{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-weight:600}
-.log button:hover,.btn:hover{background:var(--soft)}
-.log textarea{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--text);padding:8px 10px;font:inherit;font-size:13.5px;resize:vertical}
-.vids{font-size:12.5px;color:var(--muted)} .vids a{color:var(--muted)}
-.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--gold) 35%,transparent) 60%);font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{font-size:12.5px;color:var(--muted);font-weight:600}
-.tablewrap{overflow-x:auto}
-mark{background:color-mix(in srgb,var(--gold) 40%,transparent);color:inherit;border-radius:3px}
-.hidden{display:none!important}
-.foot{color:var(--muted);font-size:13px;margin:40px 0 20px}
-@media print{.top,.side,.log,.copy,.toolbar{display:none!important}.layout{display:block}.task.closed .task-b{display:block}.card{box-shadow:none;break-inside:avoid}}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.mine{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mine .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.mine textarea{width:100%;min-height:70px;margin-top:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:10px 12px;font-size:15px;resize:vertical}
+.cardlink{font-size:14px;color:var(--accent);text-decoration:none;font-weight:600}
+.vids{font-size:13px;color:var(--muted);margin-top:28px}
+.vids a{color:var(--muted)}
+.spell{margin-top:40px}
 
-/* 오답노트 / 필기 */
-.form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+/* wrong / notes */
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .form .full{grid-column:1/-1} .form .half{grid-column:span 2}
 @media (max-width:760px){.form{grid-template-columns:1fr 1fr}.form .half{grid-column:1/-1}}
-.form label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
-.form input,.form select,.form textarea,.nb-ed input,.nb-ed textarea,.filters select,.filters input{
-  font:inherit;font-size:14px;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
-.form textarea{min-height:60px;resize:vertical}
+.form label{font-size:13px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:6px}
+.form input,.form select,.form textarea,.nb-ed input,.nb-ed textarea,.filters select,.filters input,.nb-ed select{
+  font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;font-weight:400;color:var(--text)}
+.form textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .tagpick{display:flex;flex-wrap:wrap;gap:6px}
-.tagpick button{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
-.tagpick button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px}
+.tagpick button{font-size:13.5px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.tagpick button.on{background:var(--text);color:var(--card);border-color:var(--text)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:32px 0 8px}
 .filters select,.filters input{width:auto}
-.wn{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}
-.wn.ok{opacity:.6}
-.wn-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
-.wn-h .date{font-size:12.5px;color:var(--muted)}
+.stat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.wn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.wn.ok{opacity:.55}
+.wn-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px}
+.wn-h .ab{font-weight:700;font-size:14px;text-decoration:none}
+.wn-h .date{font-size:13px;color:var(--muted)}
+.wn-h .tg{font-size:12.5px;color:var(--sub);background:var(--soft);border-radius:99px;padding:1px 9px}
 .wn-h .sp2{flex:1}
-.wn-g{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;font-size:14px}
-.wn-g dt{color:var(--muted);font-size:12.5px;padding-top:2px}
+.wn-g{display:grid;grid-template-columns:72px 1fr;gap:6px 12px;font-size:15px;margin:0}
+.wn-g dt{color:var(--muted);font-size:13px;padding-top:2px}
 .wn-g dd{margin:0;white-space:pre-wrap;word-break:break-word}
-.wn-g dd.bad{color:var(--warn)} .wn-g dd.good{color:var(--ok);font-weight:600}
-.mini{font-size:12px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
-.stat{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.nb{display:grid;grid-template-columns:220px 1fr;gap:14px;min-height:340px}
+.wn-g dd.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.wn-g dd.good{color:var(--good);font-weight:600}
+.nb{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0;min-height:420px;padding:0;overflow:hidden}
 @media (max-width:760px){.nb{grid-template-columns:1fr}}
-.nb-list{border-right:1px solid var(--line);padding-right:10px;max-height:460px;overflow:auto}
-@media (max-width:760px){.nb-list{border-right:0;padding-right:0;max-height:200px}}
-.nb-list div{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
-.nb-list div:hover{background:var(--soft)}
-.nb-list div.on{background:var(--soft);font-weight:700}
-.nb-list small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
-.nb-ed{display:flex;flex-direction:column;gap:8px}
-.nb-ed textarea{min-height:300px;resize:vertical;line-height:1.7}
-.nb-ed .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.nb-ed .row select{width:auto}
-.cardlink{font-size:12.5px;margin-left:4px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.nb-side{border-right:1px solid var(--line);padding:14px;background:var(--soft)}
+@media (max-width:760px){.nb-side{border-right:0;border-bottom:1px solid var(--line)}}
+.nb-list{max-height:460px;overflow:auto;margin-top:8px}
+.nb-list div{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14.5px}
+.nb-list div:hover{background:var(--card)}
+.nb-list div.on{background:var(--card);font-weight:650;box-shadow:0 0 0 1px var(--line)}
+.nb-list small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.nb-ed{display:flex;flex-direction:column;gap:10px;padding:18px}
+.nb-ed #nbTitle{font-size:19px;font-weight:700;border:0;padding:4px 0;background:transparent}
+.nb-ed textarea{min-height:340px;resize:vertical;line-height:1.8;border:0;background:transparent;padding:4px 0}
+.nb-ed .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.nb-ed .row select{width:auto;padding:5px 10px;font-size:13.5px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.show{display:flex}
-.m-box{background:var(--card);color:var(--text);border-radius:14px;padding:18px 20px;max-width:520px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.m-box{background:var(--card);border-radius:16px;padding:22px 24px;max-width:480px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .m-msg{margin:0 0 6px;white-space:pre-wrap}
-.m-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-@media (max-width:900px){#syncTxt{display:none}}
+.m-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.hidden{display:none!important}
+.foot{color:var(--muted);font-size:13px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.tlist,.mine,.copy{display:none!important}.view{display:block!important}.task{display:block!important;break-inside:avoid}.md{display:block}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="top-in">
-  <div class="brand">📘 PTE 공부 가이드<small>Academic · 2026</small></div>
-  <div class="search"><span>🔍</span><input id="q" type="search" placeholder="팁 검색 (예: 템플릿, pitch, 철자)"></div>
-  <span class="note" id="syncTxt" style="white-space:nowrap"></span><div class="prog"><span id="progTxt">0%</span><div class="bar"><i id="progBar"></i></div></div>
+  <div class="brand">PTE 공부 가이드</div>
+  <nav class="tabs">
+    <a href="#home" data-tab="home">홈</a>
+    <a href="#tasks" data-tab="tasks">유형별 공략</a>
+    <a href="#wrong" data-tab="wrong">오답노트 <span class="cnt" id="sd-wrong"></span></a>
+    <a href="#notes" data-tab="notes">필기 <span class="cnt" id="sd-nb"></span></a>
+  </nav>
+  <div class="top-r"><span id="syncTxt"></span><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div></div>
 </div></header>
 
-<div class="layout">
-<nav class="side" id="side"></nav>
+<!-- ============ 홈 ============ -->
+<main class="view" id="v-home"><div class="narrow">
+  <h1>PTE Academic 공부 가이드</h1>
+  <p class="lead">22개 유형마다 Pearson 공식 포맷과 Skills PTE Academic 최신 영상 40개의 팁을 정리했습니다. 공부한 기록은 자동으로 저장됩니다.</p>
 
-<main id="main">
-
-<section id="home">
-  <h1>PTE Academic 유형별 공부 가이드</h1>
-  <p class="lead">22개 문항 유형 각각에 <b>공식 포맷</b> + <b>Skills PTE Academic 최신 영상 40개 팁</b>을 넣어 정리했습니다. 체크리스트·연습 기록은 이 브라우저에 자동 저장됩니다.</p>
-  <div class="disclaimer">ℹ️ <b>공식 정보</b>(시간·길이)는 Pearson 공식 페이지 기준입니다. <b>문항 수·점수 기여도·채점 비율</b>은 Pearson이 공개하지 않아서 대비 업계에서 흔히 쓰는 범위나 채널 추정치를 적었습니다. 참고용으로만 보세요.</div>
-  <div class="toolbar">
-    <button class="btn" id="expandAll">모두 펼치기</button>
-    <button class="btn" id="collapseAll">모두 접기</button>
-    <button class="btn" id="todayBtn">🎯 오늘 할 유형 추천</button>
+  <div class="box">
+    <h3>오늘 할 유형</h3>
+    <p class="note" style="margin:0">중요한데 오래 안 한 유형 순서입니다. 연습 후 유형 페이지에서 "오늘 연습함"을 누르세요.</p>
+    <div class="today" id="todayBox"></div>
   </div>
-  <div id="todayBox"></div>
-</section>
 
-<section id="wrong">
-  <h2>📝 오답노트</h2>
-  <p class="lead">틀린 문제를 유형·원인별로 기록하고, 다시 풀면 "복습 완료"로 표시하세요.</p>
-  <div class="card">
+  <h2 id="structure">시험 구조</h2>
+  <p class="lead">약 2시간, 3파트, 22유형. 점수는 10~90점이고 한 문항이 여러 영역 점수에 함께 반영됩니다.</p>
+</div>
+  <div class="grid g3" id="parts"></div>
+<div class="narrow">
+  <p class="note" style="margin-top:12px"><span class="dot" style="background:var(--sp)"></span> Speaking &nbsp; <span class="dot" style="background:var(--wr)"></span> Writing &nbsp; <span class="dot" style="background:var(--rd)"></span> Reading &nbsp; <span class="dot" style="background:var(--ls)"></span> Listening</p>
+
+  <h2 id="priority">어디에 시간을 써야 하나</h2>
+  <p class="lead">문항별 점수 기여도(채널 추정치)입니다. 위에 있을수록 먼저 공부하세요.</p>
+  <div class="box" id="priList"></div>
+
+  <h2 id="top10">전 유형 공통 핵심 10가지</h2>
+  <div class="box"><ol class="core">
+    <li><span><b>스피킹은 자연스러움, 명료함, 적정 pitch.</b> 노래하듯 억양을 넣으면 연습 점수가 좋아도 실제는 65~70점.</span></li>
+    <li><span><b>말하다 틀려도 되돌아가 고치지 않기.</b> 정정은 더듬는 것(fumble)으로 처리돼 유창성이 떨어집니다.</span></li>
+    <li><span><b>스피킹은 문법을 채점하지 않음.</b> 내용 일치, 유창성, 발음만 봅니다.</span></li>
+    <li><span><b>긴 암기 템플릿 금지.</b> 템플릿 단어는 내용 0점이고, 사람 검토로 넘어가면 0점 위험.</span></li>
+    <li><span><b>RL, SGD, SST는 오디오 문장을 그대로 받아적기.</b> 들을 땐 듣고, 쓸 땐 씁니다.</span></li>
+    <li><span><b>RS는 처음부터 50~70% 정확히</b> (긴 문장만). 짧은 문장은 전부.</span></li>
+    <li><span><b>SWT는 한 문장으로, 지문 전체를 커버.</b> 앞 3문장 복붙은 2/4점 이하.</span></li>
+    <li><span><b>에세이는 질문에 정확히 답하기.</b> 아이디어 2개를 주장, 이유, 예시, 결론 순으로.</span></li>
+    <li><span><b>WFD가 쓰기의 핵심 (30~50점).</b> WFD 들어갈 때 4분 이상 남기기.</span></li>
+    <li><span><b>비중 낮은 문항은 바로 찍고 넘기기.</b> 아낀 시간은 WFD와 RFIB로.</span></li>
+  </ol></div>
+
+  <h2 id="voice">스피킹 공통</h2>
+  <div class="box">
+    <h3>목소리 기준</h3>
+    <table>
+      <tr><td style="width:120px">Pitch (남)</td><td>140~170Hz (150~170 권장)</td></tr>
+      <tr><td>Pitch (여)</td><td><b>220~240Hz</b>. 280 이상은 얇고 부자연스러워 감점</td></tr>
+      <tr><td>억양</td><td>친구와 대화하듯 <b>모노톤</b>. 큰 높낮이 변화는 3 이하</td></tr>
+      <tr><td>발음</td><td>액센트는 상관없음. 또렷하게, 입을 크게</td></tr>
+      <tr><td>굵은 목소리</td><td>크게 말하기가 아니라 톤을 <b>살짝 날카롭게</b></td></tr>
+    </table>
+    <p class="aside">사례: pitch를 180에서 280으로 과하게 올려 68점 → 220~240으로 살짝만 조정해 10일 만에 90점.</p>
+    <h3 style="margin-top:22px">시험장에서</h3>
+    <ul class="clean">
+      <li>마이크는 오디오가 끝나도 <b>바로 켜지지 않음</b>. 화면의 "Recording" 표시를 보고 말하기 (RS는 신호음이 없을 수 있음).</li>
+      <li><b>3초 동안 말이 없으면 마이크가 꺼짐.</b></li>
+      <li>마이크는 입과 평행하게, 손가락 3개 거리. 숨이 직접 닿지 않게.</li>
+      <li>시작 전 마이크 테스트로 녹음과 재생 확인. 이상하면 교체 요청.</li>
+      <li>옆 사람이 시끄러우면 현재 문항이 끝난 뒤 손을 들어 감독관 호출.</li>
+      <li>RL 비디오, SGD 화자 2명, 짧은 오디오 같은 변형에도 당황하지 않기.</li>
+    </ul>
+  </div>
+
+  <h2 id="traps">시험 당일 체크리스트</h2>
+  <div class="box checks" id="examChecks"></div>
+
+  <h2 id="routine">공부 루틴 제안</h2>
+  <div class="box">
+    <h3>매일 (60~90분)</h3>
+    <ul class="clean"><li>팟캐스트 15~20분 (출퇴근이나 산책 때, 1.5배속)</li><li>WFD 15~20문항 (3단계 방식)</li><li>RS 10문항 녹음 후 다시 듣기 (pitch, 모노톤 확인)</li><li>RFIB, RWFIB 5문항 + 모르는 콜로케이션 기록</li></ul>
+    <h3 style="margin-top:18px">이틀에 한 번</h3>
+    <ul class="clean"><li>DI 3개, RL 2개, SGD 1개 (손으로 노트)</li><li>SWT 2개 (카테고리 방식), SST 1개</li><li>RTS 2개 (20~25초 맞추기)</li></ul>
+    <h3 style="margin-top:18px">주 1~2회</h3>
+    <ul class="clean"><li>에세이 1편 (16분 작성 + 4분 교정)</li><li>리딩 파트 실전 타이머 (20~25분)</li><li>주말: 모의고사, 체크리스트 점검</li></ul>
+  </div>
+
+  <h2 id="refs">참고 자료</h2>
+  <ul class="clean">
+    <li><a href="https://www.pearsonpte.com/pte-academic/test-format" target="_blank" rel="noopener">Pearson PTE Academic: Test format</a> <span class="note">공식, 섹션·문항별 시간</span></li>
+    <li><a href="https://www.pearsonpte.com/pte-updates-2025" target="_blank" rel="noopener">Pearson: Updates to PTE Academic (2025)</a> <span class="note">신규 유형 SGD, RTS</span></li>
+    <li><a href="https://www.pearsonpte.com/score-guide" target="_blank" rel="noopener">Pearson: Score Guide</a> <span class="note">공식 채점 기준</span></li>
+    <li><a href="https://www.youtube.com/@skillspteacademic/videos" target="_blank" rel="noopener">YouTube: Skills PTE Academic</a> <span class="note">팁 출처, 최신 40개 영상</span></li>
+  </ul>
+  <p class="aside">시간과 길이는 Pearson 공식 페이지 기준입니다. 문항 수, 점수 기여도, 채점 비율은 Pearson이 공개하지 않아 업계에서 흔히 쓰는 범위나 채널 추정치를 적었습니다 (* 표시).</p>
+
+  <div class="foot"><span>마지막 업데이트 2026-12-05</span><button class="mini" id="resetAll">기록 전체 초기화</button></div>
+</div></main>
+
+<!-- ============ 유형별 ============ -->
+<main class="view" id="v-tasks">
+  <div class="md">
+    <aside class="tlist"><input id="q" type="search" placeholder="팁 검색 (예: 템플릿, 철자)"><div id="tlist"></div></aside>
+    <div id="tasks"></div>
+  </div>
+</main>
+
+<!-- ============ 오답노트 ============ -->
+<main class="view" id="v-wrong"><div class="narrow" style="max-width:860px">
+  <h1>오답노트</h1>
+  <p class="lead">틀린 문제를 유형과 원인별로 적어두고, 다시 풀었으면 "복습 완료"로 표시하세요.</p>
+  <div class="box" id="wrong">
     <form class="form" id="wnForm" autocomplete="off">
       <label>유형<select id="wnTask" required></select></label>
       <label>날짜<input type="date" id="wnDate"></label>
-      <label class="half">출처 (선택)<input id="wnSrc" placeholder="예: 모의고사 3회, 포털 #1234, 실전"></label>
+      <label class="half">출처 (선택)<input id="wnSrc" placeholder="예: 모의고사 3회, 실전"></label>
       <label class="full">문제 / 상황<textarea id="wnQ" placeholder="문장, 빈칸 앞뒤, 오디오 내용 등" required></textarea></label>
-      <label class="half">내 답 (틀린 것)<textarea id="wnMine" placeholder="내가 쓴/고른/말한 답"></textarea></label>
-      <label class="half">정답 / 올바른 방법<textarea id="wnRight" placeholder="정답, 맞는 콜로케이션, 맞는 철자 등"></textarea></label>
-      <div class="full"><div class="note" style="margin-bottom:6px">틀린 원인 (여러 개 선택 가능)</div><div class="tagpick" id="wnTags"></div></div>
-      <label class="full">배운 점 / 다음엔 이렇게 (선택)<textarea id="wnLesson" placeholder="예: has 뒤엔 p.p. / 빈칸 비워두고 끝까지 읽기"></textarea></label>
-      <div class="full" style="display:flex;gap:8px;align-items:center"><button class="btn primary" type="submit" id="wnSubmit">+ 오답 추가</button><button class="btn" type="button" id="wnCancel" style="display:none">수정 취소</button><span class="note" id="wnMsg"></span></div>
+      <label class="half">내 답<textarea id="wnMine" placeholder="내가 쓴, 고른, 말한 답"></textarea></label>
+      <label class="half">정답 / 올바른 방법<textarea id="wnRight" placeholder="정답, 맞는 콜로케이션, 맞는 철자"></textarea></label>
+      <div class="full"><div class="note" style="margin-bottom:8px;font-weight:600">틀린 원인 (여러 개 선택 가능)</div><div class="tagpick" id="wnTags"></div></div>
+      <label class="full">배운 점 (선택)<textarea id="wnLesson" placeholder="예: has 뒤엔 p.p."></textarea></label>
+      <div class="full" style="display:flex;gap:8px;align-items:center"><button class="btn primary" type="submit" id="wnSubmit">오답 추가</button><button class="btn" type="button" id="wnCancel" style="display:none">수정 취소</button><span class="note" id="wnMsg"></span></div>
     </form>
   </div>
   <div class="filters">
     <select id="fTask"><option value="">전체 유형</option></select>
     <select id="fTag"><option value="">전체 원인</option></select>
     <select id="fState"><option value="todo">복습 필요</option><option value="">전체</option><option value="done">복습 완료</option></select>
-    <input id="fText" type="search" placeholder="오답 검색">
+    <input id="fText" type="search" placeholder="검색">
     <span class="note" id="wnCount"></span>
   </div>
   <div id="wnStat" class="stat"></div>
   <div id="wnList"></div>
-</section>
+</div></main>
 
-<section id="notebook">
-  <h2>✏️ 필기 노트</h2>
-  <p class="lead">수업·영상 필기, 콜로케이션 모음, 나만의 템플릿 등을 자유롭게 정리하세요. 입력하면 자동 저장됩니다.</p>
-  <div class="card nb">
-    <div>
-      <button class="btn primary" id="nbNew" style="width:100%;margin-bottom:8px">+ 새 노트</button>
+<!-- ============ 필기 ============ -->
+<main class="view" id="v-notes"><div class="narrow" style="max-width:960px">
+  <h1>필기 노트</h1>
+  <p class="lead">수업이나 영상 필기, 콜로케이션 모음, 나만의 템플릿을 정리하세요. 입력하면 자동 저장됩니다.</p>
+  <div class="box nb" id="notebook">
+    <div class="nb-side">
+      <button class="btn primary" id="nbNew" style="width:100%">새 노트</button>
       <div class="nb-list" id="nbList"></div>
     </div>
     <div class="nb-ed" id="nbEd"></div>
   </div>
-</section>
 
-<section id="backup">
-  <h2>💾 백업 / 다른 기기로 옮기기</h2>
-  <div class="card">
-    <p style="margin:0 0 10px">Claude 페이지로 열면 기록이 <b>내 Claude 계정에 자동 저장</b>되어 폰·PC 어디서나 이어집니다 (상단 "☁️ 모든 기기 동기화" 표시). 파일로 직접 열었을 땐 그 브라우저에만 저장됩니다. 만일을 위해 가끔 백업 파일도 받아두세요.</p>
+  <h2 id="backup">백업과 다른 기기로 옮기기</h2>
+  <div class="box">
+    <p style="margin:0 0 14px">기록은 <b>이 브라우저에만</b> 저장됩니다. 다른 기기에서 이어 쓰려면 백업 파일을 내보낸 뒤 그 기기에서 불러오세요.</p>
     <div class="toolbar">
-      <button class="btn primary" id="exportBtn">⬇️ 백업 파일 내보내기 (.json)</button>
-      <label class="btn" style="display:inline-flex;align-items:center;gap:6px">⬆️ 백업 불러오기<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label>
-      <button class="btn" id="exportMd">📄 오답노트·필기 Markdown으로 내보내기</button>
-    </div>
-    <p class="note" style="margin:8px 0 0">팁: 내보낸 파일을 이 가이드와 같은 Google Drive 폴더에 두면 다른 컴퓨터에서 "불러오기"로 이어서 쓸 수 있습니다.</p>
-  </div>
-</section>
-
-<section id="structure">
-  <h2>🧭 시험 구조 한눈에</h2>
-  <p class="lead">약 2시간 · 3파트 · 22유형 · 점수 10~90 (Overall + Speaking/Writing/Reading/Listening)</p>
-  <div class="grid g3" id="parts"></div>
-  <p class="note" style="margin-top:10px">색상: <span class="pill sp">Speaking</span> <span class="pill wr">Writing</span> <span class="pill rd">Reading</span> <span class="pill ls">Listening</span> — 문항 하나가 여러 영역 점수에 함께 반영됩니다(통합 채점).</p>
-</section>
-
-<section id="priority">
-  <h2>🎯 우선순위: 어디에 시간을 써야 하나</h2>
-  <p class="lead">채널이 추정한 문항별 점수 기여도(Academic)입니다. 막대가 길수록 먼저 공부하세요.</p>
-  <div class="card" id="priList"></div>
-</section>
-
-<section id="top10">
-  <h2>🔥 전 유형 공통 핵심 10가지</h2>
-  <ol class="top10">
-    <li><b>스피킹은 자연스러움·명료함·적정 pitch.</b> 노래하듯 억양 넣으면 연습 점수가 좋아도 실제 65~70.</li>
-    <li><b>말하다 틀려도 되돌아가 고치지 말 것.</b> 정정하면 더듬는 것(fumble)으로 처리돼 유창성이 떨어집니다.</li>
-    <li><b>스피킹은 문법 채점 X.</b> 내용 일치·유창성·발음만 봅니다.</li>
-    <li><b>긴 암기 템플릿 금지.</b> 템플릿 단어는 내용 0점이고, 사람 검토(human review)로 넘어가면 0점 위험.</li>
-    <li><b>RL·SGD·SST는 오디오 문장 그대로 받아적기.</b> 들을 땐 듣고, 쓸 땐 쓴다.</li>
-    <li><b>RS는 처음부터 50~70% 정확히</b>(긴 문장만). 짧은 문장은 전부.</li>
-    <li><b>SWT는 한 문장 + 지문 전체 커버.</b> 앞 3문장 복붙은 2/4점 이하.</li>
-    <li><b>에세이는 질문에 정확히 답하기.</b> 아이디어 2개를 주장→이유→예시→결론으로.</li>
-    <li><b>WFD가 쓰기의 빅보스(30~50점).</b> WFD 들어갈 때 4분 이상 남기기.</li>
-    <li><b>비중 낮은 문항은 즉시 찍고 넘기기</b> → 시간을 WFD·RFIB로.</li>
-  </ol>
-</section>
-
-<section id="voice">
-  <h2>🎙️ 스피킹 공통: 목소리·시험장</h2>
-  <div class="grid g2">
-    <div class="card">
-      <h3 style="margin:0 0 8px;font-size:16px">목소리 기준</h3>
-      <div class="tablewrap"><table>
-        <tr><th>항목</th><th>권장</th></tr>
-        <tr><td>Pitch (남)</td><td>140~170Hz (150~170 권장)</td></tr>
-        <tr><td>Pitch (여)</td><td><b>220~240Hz</b>. 280+는 얇고 부자연스러워 감점</td></tr>
-        <tr><td>억양</td><td>친구와 대화하듯 <b>모노톤</b>. 큰 높낮이 변화는 3 이하</td></tr>
-        <tr><td>발음</td><td>액센트 무관. 또렷하게, 입 크게</td></tr>
-        <tr><td>굵은 목소리</td><td>크게 말하기 ❌ → 톤을 <b>살짝 날카롭게</b> ✅</td></tr>
-      </table></div>
-      <p class="note">📌 사례: pitch 180 → 280으로 과하게 올려 68점 → 220~240으로 살짝 조정 후 10일 만에 <b>90</b>.</p>
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 8px;font-size:16px">시험장 운영</h3>
-      <ul class="tips">
-        <li>마이크는 오디오 끝나도 <b>바로 안 켜짐</b> → 화면의 <b>"Recording"/파란 바</b>를 확인하고 말하기 (RS는 beep 없을 수 있음).</li>
-        <li><b>3초 무음이면 마이크 자동 종료.</b></li>
-        <li>마이크는 입과 평행, 손가락 3개 거리. 숨이 직접 닿지 않게.</li>
-        <li>시작 전 마이크 테스트로 녹음·재생 확인. 이상하면 교체 요청.</li>
-        <li>옆 사람이 시끄러우면 현재 문항 끝나고 손들어 감독관 호출.</li>
-        <li>RL 비디오, SGD 화자 2명, 짧은 오디오 같은 <b>예상 밖 변형에 당황하지 말 것</b>.</li>
-      </ul>
+      <button class="btn primary" id="exportBtn">백업 내보내기 (.json)</button>
+      <label class="btn" style="display:inline-flex;align-items:center">백업 불러오기<input type="file" id="importFile" accept=".json,application/json" style="display:none"></label>
+      <button class="btn" id="exportMd">Markdown으로 내보내기</button>
     </div>
   </div>
-</section>
+</div></main>
 
-<section id="tasks"></section>
-
-<section id="traps">
-  <h2>⚠️ 시험 당일 체크리스트</h2>
-  <div class="card checks" id="examChecks"></div>
-</section>
-
-<section id="routine">
-  <h2>📅 꾸준히 공부하는 루틴 (제안)</h2>
-  <div class="grid g3">
-    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">매일 (60~90분)</h3><ul class="tips">
-      <li>팟캐스트 15~20분 (출퇴근·산책, 1.5배속도)</li>
-      <li>WFD 15~20문항 (3단계 방식)</li>
-      <li>RS 10문항 녹음 → 다시 듣기 (pitch·모노톤 확인)</li>
-      <li>RFIB/RWFIB 5문항 + 모르는 콜로케이션 기록</li>
-    </ul></div>
-    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">격일</h3><ul class="tips">
-      <li>DI 3개 + RL 2개 + SGD 1개 (손 노트)</li>
-      <li>SWT 2개 (카테고리 방식) + SST 1개</li>
-      <li>RTS 2개 (20~25초 맞추기)</li>
-    </ul></div>
-    <div class="card"><h3 style="margin:0 0 6px;font-size:16px">주 1~2회</h3><ul class="tips">
-      <li>에세이 1편 (16분 작성 + 4분 교정)</li>
-      <li>리딩 파트 타이머 실전 (20~25분)</li>
-      <li>주말: 모의고사 + 이 페이지 체크리스트 점검</li>
-    </ul></div>
-  </div>
-</section>
-
-<section id="refs">
-  <h2>📚 참고 자료</h2>
-  <div class="card">
-    <ul class="tips">
-      <li><a href="https://www.pearsonpte.com/pte-academic/test-format" target="_blank" rel="noopener">Pearson PTE Academic: Test format</a> (공식, 섹션·문항별 시간)</li>
-      <li><a href="https://www.pearsonpte.com/pte-updates-2025" target="_blank" rel="noopener">Pearson: Updates to PTE Academic (2025)</a> (신규 유형 SGD·RTS)</li>
-      <li><a href="https://www.pearsonpte.com/score-guide" target="_blank" rel="noopener">Pearson: Score Guide</a> (공식 채점 기준)</li>
-      <li><a href="https://www.youtube.com/@skillspteacademic/videos" target="_blank" rel="noopener">YouTube: Skills PTE Academic</a> (팁 출처, 최신 40개 영상)</li>
-    </ul>
-    <p class="note">각 유형 카드 하단의 "출처 영상" 링크로 원본 영상을 바로 볼 수 있습니다.</p>
-  </div>
-</section>
-
-<p class="foot">마지막 업데이트 2026-12-05 · Claude 페이지로 열면 기록이 내 계정에 저장돼 모든 기기에서 같이 보이고, 파일로 직접 열면 그 브라우저에만 저장됩니다. <button class="btn" id="resetAll" style="font-size:12px;padding:3px 8px">기록 초기화</button></p>
-</main>
-</div>
 <div id="modal" class="modal"><div class="m-box"><p class="m-msg"></p><div class="m-extra"></div><div class="m-btns"><button class="btn m-no">취소</button><button class="btn m-ok" style="color:#fff;border:0">확인</button></div></div></div>
 
 <script>
@@ -611,7 +602,7 @@ const partData = p => p==="state" ? {checks:ST.checks,log:ST.log,notes:ST.notes,
 const docPath = p => `data/users/${myId}/${p}`;
 function setSync(m){
   const el=document.getElementById("syncTxt"); if(!el) return;
-  el.textContent = {loading:"☁️ 불러오는 중…",saving:"☁️ 저장 중…",ok:"☁️ 모든 기기 동기화",err:"⚠️ 동기화 실패 (이 기기에만 저장)",local:"💾 이 브라우저에만 저장"}[m]||"";
+  el.textContent = {loading:"☁️ 불러오는 중…",saving:"☁️ 저장 중…",ok:"☁️ 모든 기기 동기화",err:"⚠️ 동기화 실패 (이 기기에만 저장)",local:""}[m]||"";
   el.title = m==="ok" ? "Claude 계정에 저장됩니다. 폰·PC 어디서 열어도 같은 기록이 보입니다." : m==="local" ? "기록은 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 아래 백업 기능을 쓰세요." : "";
 }
 function save(){ writeLocal(); if(!dbRef) return; clearTimeout(saveTimer); setSync("saving"); saveTimer=setTimeout(flush,700); }
@@ -692,99 +683,108 @@ const daysAgo = d => { if(!d) return null; const n=Math.floor((Date.now()-new Da
 function renderStatic(){
 document.getElementById("parts").innerHTML = PARTS.map(p=>{
   const items = TASKS.filter(t=>t.part===p.id);
-  return `<div class="card part" style="border-top-color:${p.color}">
-    <h3>${p.name}</h3><div class="t">⏱ ${p.time} · ${items.length}유형</div>
-    <ul>${items.map(t=>`<li><a href="#${t.id}"><b>${t.abbr}${t.isNew?' 🆕':''}</b><span>${t.ko}</span></a></li>`).join("")}</ul></div>`;
+  return `<div class="box part"><h3>${p.name.split("·")[1].trim()}<span>${p.time}</span></h3>
+    ${items.map(t=>`<a href="#${t.id}"><span class="dot" style="background:var(--${SKILL[t.skills[0]][1]})"></span><b>${t.abbr}</b><span>${t.ko}${t.isNew?' <span class="tag-new">신규</span>':''}</span></a>`).join("")}</div>`;
 }).join("");
 
-const sorted=[...TASKS].sort((a,b)=>b.contrib-a.contrib);
+const sorted=[...TASKS].filter(t=>t.prio>0).sort((a,b)=>b.contrib-a.contrib);
 const max=sorted[0].contrib;
-document.getElementById("priList").innerHTML = sorted.map(t=>{
-  const segs=t.skills.map(k=>`<i style="width:${(t.contrib/max*100)/t.skills.length}%;background:var(--${SKILL[k][1]})"></i>`).join("");
-  return `<div class="pri-row"><a href="#${t.id}">${t.abbr} <span class="note">${t.ko}</span></a><div class="pri-bar">${segs}</div><div class="v">${t.contribTxt}</div></div>`;
-}).join("") + `<p class="note" style="margin:10px 0 0">막대 색 = 점수가 반영되는 영역. 값은 채널 추정치라 대략적인 비교용입니다.</p>`;
+document.getElementById("priList").innerHTML = sorted.map(t=>
+  `<a class="pri-row" href="#${t.id}"><b>${t.abbr}</b><div class="pri-bar"><i style="width:${Math.max(6,t.contrib/max*100)}%;opacity:${t.prio===3?1:t.prio===2?.6:.35}"></i></div><span class="v">${t.contribTxt}</span></a>`
+).join("") + `<p class="note" style="margin:12px 0 0">빠진 유형(ASQ, 리딩·리스닝 객관식, HCS, SMW)은 점수 영향이 거의 없어 바로 찍고 넘기면 됩니다.</p>`;
 
-/* --------- sidebar --------- */
-document.getElementById("side").innerHTML =
- `<h4>내 공부</h4><a href="#wrong"><span>📝 오답노트</span><span class="d" id="sd-wrong"></span></a><a href="#notebook"><span>✏️ 필기 노트</span><span class="d" id="sd-nb"></span></a><a href="#backup">💾 백업</a><h4>개요</h4><a href="#structure">🧭 시험 구조</a><a href="#priority">🎯 우선순위</a><a href="#top10">🔥 핵심 10</a><a href="#voice">🎙️ 스피킹 공통</a>` +
- PARTS.map(p=>`<h4>${p.name.split("·")[1]}</h4>`+TASKS.filter(t=>t.part===p.id).map(t=>
-   `<a href="#${t.id}"><span><span class="dot" style="background:var(--${SKILL[t.skills[0]][1]})"></span>${t.abbr}${t.isNew?' 🆕':''}</span><span class="d" id="sd-${t.id}"></span></a>`).join("")).join("") +
- `<h4>마무리</h4><a href="#traps">⚠️ 시험 당일</a><a href="#routine">📅 공부 루틴</a><a href="#refs">📚 참고 자료</a>`;
+/* --------- task list --------- */
+document.getElementById("tlist").innerHTML = PARTS.map(p=>`<h4>${p.name.split("·")[1].trim()} · ${p.time}</h4><div class="tgroup">`+
+  TASKS.filter(t=>t.part===p.id).map(t=>`<a class="ti ${t.prio===0?'dim':''}" href="#${t.id}" data-ti="${t.id}"><span class="dot" style="background:var(--${SKILL[t.skills[0]][1]})"></span><b>${t.abbr}</b><span class="ko">${t.ko}</span><span class="meta" id="sd-${t.id}"></span></a>`).join("")+`</div>`).join("");
 
-/* --------- task cards --------- */
+/* --------- task pages --------- */
 function checkHTML(key,text){
   const on=!!ST.checks[key];
   return `<label class="${on?'done':''}"><input type="checkbox" data-ck="${key}" ${on?'checked':''}><span>${text}</span></label>`;
 }
-const tasksEl=document.getElementById("tasks");
-tasksEl.innerHTML = PARTS.map(p=>{
-  const items=TASKS.filter(t=>t.part===p.id);
-  return `<h2 id="${p.id}"><span class="pill ${p.cls}">${p.time}</span>${p.name}</h2>` + items.map(t=>{
-    const open = ST.open[t.id]!==undefined ? ST.open[t.id] : t.prio>=2;
-    const facts=Object.entries(t.facts).map(([k,v])=>`<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("")
-      + `<div class="fact" style="background:var(--ok-bg)"><span class="k">🎯 목표</span><span class="v">${t.target}</span></div>`;
-    const tpl = t.template ? `<div class="blk"><h5>🧩 템플릿 / 예시 구조</h5><pre class="tpl">${t.template}<button class="copy">복사</button></pre></div>` : "";
-    const ex = t.example ? `<div class="blk"><h5>💬 예시 답안</h5><pre class="tpl">${t.example}<button class="copy">복사</button></pre></div>` : "";
-    const extra = t.extra ? `<div class="blk"><h5>📎 ${t.extra.title}</h5><div style="display:flex;flex-wrap:wrap;gap:6px">${t.extra.items.map(i=>`<span class="pill" style="background:var(--soft);font-weight:500">${i}</span>`).join("")}</div></div>` : "";
-    const checks = t.checks.length ? `<div class="blk checks"><h5>✅ 할 수 있게 되면 체크</h5>${t.checks.map((c,i)=>checkHTML(t.id+":"+i,c)).join("")}</div>` : "";
-    return `<article class="card task ${open?'':'closed'}" id="${t.id}" data-search="${(t.abbr+' '+t.en+' '+t.ko).toLowerCase()}">
-      <div class="task-h" data-toggle="${t.id}">
-        <span class="abbr ${SKILL[t.skills[0]][1]}">${t.abbr}</span>
-        <div class="nm"><b>${t.ko}${t.isNew?' <span class="pill" style="background:var(--gold);color:#fff">2025 신규</span>':''}</b><span>${t.en}</span></div>
-        <div>${skillPills(t.skills)}</div>
-        <div class="stars" title="중요도">${stars(t.prio)}</div>
-        <span class="chev">▼</span>
-      </div>
-      <div class="task-b">
-        <div class="facts">${facts}</div>
-        <div class="two">
-          <div class="blk" style="margin:0"><h5>🪜 푸는 순서</h5><ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
-          <div class="blk" style="margin:0">${t.tips.length?`<h5>💡 핵심 팁</h5><ul class="tips">${t.tips.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}</div>
-        </div>
-        ${tpl}${ex}${extra}
-        <div class="two" style="margin-top:14px">
-          <div class="dont"><h5>❌ 하지 말 것</h5><ul>${t.donts.map(s=>`<li>${s}</li>`).join("")}</ul></div>
-          <div>${checks}</div>
-        </div>
-        <div class="log">
-          <button data-log="${t.id}">✍️ 오늘 연습함</button>
-          <span id="lg-${t.id}"></span><a class="cardlink" href="#wrong" data-wfilter="${t.id}" id="wc-${t.id}"></a><button class="mini" data-wadd="${t.id}">+ 이 유형 오답 추가</button>
-          <textarea data-note="${t.id}" placeholder="내 메모: 약점, 자주 틀리는 것, 모의고사 점수 등">${ST.notes[t.id]||""}</textarea>
-          <div class="vids">출처 영상: ${t.videos.map(ytLink).join(" · ")}</div>
-        </div>
-      </div>
-    </article>`;
-  }).join("");
-}).join("") +
- `<div class="card" style="margin-top:18px"><h3 style="margin:0 0 8px;font-size:16px">✏️ 자주 틀리는 철자 (에세이·SST·WFD)</h3>
-  <div style="display:flex;flex-wrap:wrap;gap:8px">${SPELL.map(w=>`<span class="pill" style="background:var(--soft);font-size:14px;font-weight:600">${w}</span>`).join("")}</div></div>
-  <p class="note">* 표시 = Pearson 비공개 항목. 대비 업계에서 흔히 쓰는 범위나 채널 추정치입니다.</p>`;
+const PRIO=["거의 없음 (바로 넘기기)","낮음","중간","높음"];
+document.getElementById("tasks").innerHTML = TASKS.map(t=>{
+  const p=partOf(t.part);
+  const facts=Object.entries(t.facts).map(([k,v])=>`<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("");
+  const sec=(title,body)=>body?`<section class="sec"><h3>${title}</h3>${body}</section>`:"";
+  return `<article class="task" id="${t.id}" data-search="${(t.abbr+' '+t.en+' '+t.ko).toLowerCase()}">
+    <div class="t-part">${p.name}</div>
+    <h1 class="t-title"><span class="ab">${t.abbr}</span>${t.ko}</h1>
+    <div class="t-en">${t.en}</div>
+    <div class="t-meta">
+      <span>${t.skills.map(k=>`<span class="dot" style="background:var(--${SKILL[k][1]})"></span>${SKILL[k][0]}`).join(" &nbsp;")}</span>
+      <span>중요도 <b>${PRIO[t.prio]}</b></span>
+      <span>기여도 ${t.contribTxt}</span>
+      ${t.isNew?'<span class="tag-new">2025 신규</span>':''}
+    </div>
+    <div class="facts">${facts}</div>
+    <div class="goal"><b>목표</b>${t.target}</div>
+    ${sec("푸는 순서",`<ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`)}
+    ${sec("핵심 팁",t.tips.length?`<ul class="tips">${t.tips.map(s=>`<li>${s}</li>`).join("")}</ul>`:"")}
+    ${sec("템플릿",t.template?`<pre class="tpl">${t.template}<button class="copy">복사</button></pre>`:"")}
+    ${sec("예시 답안",t.example?`<pre class="tpl">${t.example}<button class="copy">복사</button></pre>`:"")}
+    ${sec(t.extra?t.extra.title:"",t.extra?`<div class="chips">${t.extra.items.map(i=>`<span class="chip">${i}</span>`).join("")}</div>`:"")}
+    ${sec("하지 말 것",`<ul class="dont">${t.donts.map(s=>`<li>${s}</li>`).join("")}</ul>`)}
+    ${sec("할 수 있게 되면 체크",t.checks.length?`<div class="checks">${t.checks.map((c,i)=>checkHTML(t.id+":"+i,c)).join("")}</div>`:"")}
+    <section class="sec"><h3>내 기록</h3><div class="mine">
+      <div class="row"><button class="btn" data-log="${t.id}">오늘 연습함</button><span id="lg-${t.id}"></span><span style="flex:1"></span>
+        <a class="cardlink" href="#wrong" data-wfilter="${t.id}" id="wc-${t.id}"></a><button class="mini" data-wadd="${t.id}">이 유형 오답 추가</button></div>
+      <textarea data-note="${t.id}" placeholder="메모: 약점, 자주 틀리는 것, 모의고사 점수 등">${h(ST.notes[t.id]||"")}</textarea>
+    </div></section>
+    <div class="vids">출처 영상: ${t.videos.map(ytLink).join(" · ")}</div>
+    ${t.id==="we"||t.id==="sst"||t.id==="wfd"?`<section class="sec spell"><h3>자주 틀리는 철자</h3><div class="chips">${SPELL.map(w=>`<span class="chip">${w}</span>`).join("")}</div></section>`:""}
+    <p class="note" style="margin-top:20px">* 표시는 Pearson 비공개 항목으로, 업계에서 흔히 쓰는 범위나 채널 추정치입니다.</p>
+  </article>`;
+}).join("");
 
 document.getElementById("examChecks").innerHTML = EXAM_CHECKS.map((c,i)=>checkHTML("exam:"+i,c)).join("") +
-  `<p class="note" style="margin:8px 0 0"><button class="btn" id="resetExam" style="font-size:12px;padding:3px 8px">체크 해제 (다음 시험용)</button></p>`;
-
+  `<p style="margin:12px 0 0"><button class="mini" id="resetExam">체크 해제 (다음 시험용)</button></p>`;
 document.getElementById("resetExam").onclick=()=>{EXAM_CHECKS.forEach((_,i)=>delete ST.checks["exam:"+i]);save();renderAll();};
+if(curTask) selectTask(curTask,false);
 }
-renderStatic();
 
 /* --------- dynamic bits --------- */
+let curTask=null;
+function selectTask(id,scroll=true){
+  curTask=id;
+  document.querySelectorAll(".task").forEach(a=>a.classList.toggle("on",a.id===id));
+  document.querySelectorAll(".ti").forEach(a=>a.classList.toggle("on",a.dataset.ti===id));
+  if(scroll){ if(matchMedia("(max-width:900px)").matches) document.getElementById(id).scrollIntoView(); else window.scrollTo(0,0); }
+}
+function route(){
+  const hsh=location.hash.slice(1)||"home";
+  let view=hsh;
+  if(TASKS.some(t=>t.id===hsh)) view="tasks";
+  else if(hsh==="notebook"||hsh==="backup") view="notes";
+  else if(!["home","tasks","wrong","notes"].includes(hsh)) view="home";
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+view));
+  document.querySelectorAll("[data-tab]").forEach(a=>a.classList.toggle("on",a.dataset.tab===view));
+  if(view==="tasks") selectTask(TASKS.some(t=>t.id===hsh)?hsh:(curTask||"rs"));
+  else if(view===hsh||hsh==="wrong") window.scrollTo(0,0);
+  else { const el=document.getElementById(hsh); if(el) el.scrollIntoView(); }
+}
+window.addEventListener("hashchange",route);
+
 function renderLog(id){
   const l=ST.log[id]; const el=document.getElementById("lg-"+id); const sd=document.getElementById("sd-"+id);
-  if(!l){el.textContent="아직 기록 없음"; sd.textContent=""; return;}
+  if(!l){el.textContent="아직 연습 기록 없음"; sd.textContent=""; return;}
   const d=daysAgo(l.last);
   el.textContent=`총 ${l.count}회 · 마지막 ${d===0?"오늘":d+"일 전"}`;
-  sd.textContent = d===0 ? "✓" : d+"일";
+  sd.textContent = d===0 ? "오늘" : d+"일 전";
 }
-TASKS.forEach(t=>renderLog(t.id));
-
 function renderProgress(){
   const keys=[...TASKS.flatMap(t=>t.checks.map((_,i)=>t.id+":"+i))];
   const done=keys.filter(k=>ST.checks[k]).length;
   const pct=keys.length?Math.round(done/keys.length*100):0;
-  document.getElementById("progTxt").textContent=`체크 ${done}/${keys.length} · ${pct}%`;
+  document.getElementById("progTxt").textContent=`진도 ${pct}%`;
+  document.getElementById("progTxt").title=`체크 ${done}/${keys.length}`;
   document.getElementById("progBar").style.width=pct+"%";
 }
-renderProgress();
+function renderToday(){
+  const cand=TASKS.filter(t=>t.prio>=2).map(t=>{const l=ST.log[t.id]; const d=l?daysAgo(l.last):999; return {t,d,score:d*(t.prio)};})
+    .sort((a,b)=>b.score-a.score).slice(0,4);
+  document.getElementById("todayBox").innerHTML=cand.map(c=>`<a href="#${c.t.id}"><span class="dot" style="background:var(--${SKILL[c.t.skills[0]][1]})"></span><b>${c.t.abbr}</b> ${c.t.ko} <small>${c.d===999?"기록 없음":c.d===0?"오늘 함":c.d+"일 전"}</small></a>`).join("");
+}
 
 document.addEventListener("change",e=>{
   const ck=e.target.dataset.ck;
@@ -794,28 +794,15 @@ document.addEventListener("input",e=>{
   const n=e.target.dataset.note; if(n!==undefined){ ST.notes[n]=e.target.value; save(); }
 });
 document.addEventListener("click",e=>{
-  const tg=e.target.closest("[data-toggle]");
-  if(tg){ const card=document.getElementById(tg.dataset.toggle); card.classList.toggle("closed"); ST.open[card.id]=!card.classList.contains("closed"); save(); return; }
   const lg=e.target.dataset.log;
   if(lg){ const td=today(); const l=ST.log[lg]||{count:0};
-    l.count++; l.last=td; ST.log[lg]=l; save(); renderLog(lg); e.target.textContent="✅ 기록됨"; setTimeout(()=>e.target.textContent="✍️ 오늘 연습함",1200); return; }
+    l.count++; l.last=td; ST.log[lg]=l; save(); renderLog(lg); renderToday(); e.target.textContent="기록됨 ✓"; setTimeout(()=>e.target.textContent="오늘 연습함",1200); return; }
   if(e.target.classList.contains("copy")){
     const pre=e.target.parentElement; const txt=pre.firstChild.textContent;
     navigator.clipboard?.writeText(txt).then(()=>{e.target.textContent="복사됨";setTimeout(()=>e.target.textContent="복사",1000)});
   }
 });
-document.getElementById("expandAll").onclick=()=>document.querySelectorAll(".task").forEach(c=>{c.classList.remove("closed");ST.open[c.id]=true;save();});
-document.getElementById("collapseAll").onclick=()=>document.querySelectorAll(".task").forEach(c=>{c.classList.add("closed");ST.open[c.id]=false;save();});
-document.getElementById("resetAll").onclick=async()=>{ if(await ask("체크·연습 기록·메모·오답노트·필기를 모두 지울까요? 되돌릴 수 없습니다. (먼저 백업을 권장)","모두 지우기")){ ST={}; normalize(); save(); renderAll(); } };
-
-/* today recommendation: important tasks least recently practiced */
-document.getElementById("todayBtn").onclick=()=>{
-  const cand=TASKS.filter(t=>t.prio>=2).map(t=>{const l=ST.log[t.id]; const d=l?daysAgo(l.last):999; return {t,d,score:d*(t.prio)};})
-    .sort((a,b)=>b.score-a.score).slice(0,4);
-  document.getElementById("todayBox").innerHTML=`<div class="card" style="margin-top:12px"><b>🎯 오늘 추천</b> <span class="note">(중요도 높고 오래 안 한 순서)</span>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${cand.map(c=>`<a class="pill ${SKILL[c.t.skills[0]][1]}" style="font-size:14px;padding:5px 12px;text-decoration:none" href="#${c.t.id}">${c.t.abbr} · ${c.d===999?"기록 없음":c.d===0?"오늘 함":c.d+"일 전"}</a>`).join("")}</div>
-    <p class="note" style="margin:8px 0 0">추천 + 매일 루틴(WFD·RS·팟캐스트) 병행. 연습 후 카드의 "오늘 연습함"을 누르세요.</p></div>`;
-};
+document.getElementById("resetAll").onclick=async()=>{ if(await ask("체크, 연습 기록, 메모, 오답노트, 필기를 모두 지울까요? 되돌릴 수 없습니다. (먼저 백업 권장)","모두 지우기")){ ST={}; normalize(); save(); renderAll(); } };
 
 /* ================= 오답노트 ================= */
 const h = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -837,7 +824,7 @@ renderTagPick();
 function resetForm(){
   ["wnSrc","wnQ","wnMine","wnRight","wnLesson"].forEach(i=>$(i).value="");
   $("wnDate").value=today(); pickTags=new Set(); renderTagPick();
-  editingId=null; $("wnSubmit").textContent="+ 오답 추가"; $("wnCancel").style.display="none";
+  editingId=null; $("wnSubmit").textContent="오답 추가"; $("wnCancel").style.display="none";
 }
 $("wnForm").addEventListener("submit",e=>{
   e.preventDefault();
@@ -860,9 +847,9 @@ function renderWrong(){
   $("wnList").innerHTML = list.length ? list.map(w=>{
     const t=taskById(w.task)||{abbr:"?",ko:"",skills:["S"]}; const c=SKILL[t.skills[0]][1];
     const row=(k,v,cls="")=>v?`<dt>${k}</dt><dd class="${cls}">${h(v)}</dd>`:"";
-    return `<div class="wn ${w.done?'ok':''}" style="border-left-color:var(--${c})">
-      <div class="wn-h"><a class="pill ${c}" href="#${t.id}" style="text-decoration:none">${t.abbr}</a><span class="date">${h(w.date)}${w.src?" · "+h(w.src):""}</span>
-        ${w.tags.map(g=>`<span class="pill" style="background:var(--soft);font-weight:500">${h(g)}</span>`).join("")}
+    return `<div class="wn ${w.done?'ok':''}">
+      <div class="wn-h"><a class="ab" href="#${t.id}" style="color:var(--${c==="sp"?"sp":c})">${t.abbr}</a><span class="date">${h(w.date)}${w.src?" · "+h(w.src):""}</span>
+        ${w.tags.map(g=>`<span class="tg">${h(g)}</span>`).join("")}
         <span class="sp2"></span>
         <button class="mini" data-wdone="${w.id}">${w.done?"↩︎ 다시 복습 필요":"✅ 복습 완료"}</button>
         <button class="mini" data-wrev="${w.id}" title="다시 풀어봤으면 누르기">🔁 다시 풂 ${w.reviews||0}</button>
@@ -876,7 +863,7 @@ function renderWrong(){
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
   $("wnStat").innerHTML = top.length ? `<span class="note">복습 필요한 오답의 원인:</span>`+top.map(([g,n])=>`<button class="mini" data-ftag="${h(g)}">${h(g)} ${n}</button>`).join("") : "";
   // 카드·사이드바 카운트
-  TASKS.forEach(t=>{ const n=todo.filter(w=>w.task===t.id).length; const el=$("wc-"+t.id); if(el) el.textContent=n?`📝 복습할 오답 ${n}개`:""; });
+  TASKS.forEach(t=>{ const n=todo.filter(w=>w.task===t.id).length; const el=$("wc-"+t.id); if(el) el.textContent=n?`복습할 오답 ${n}개 →`:""; });
   $("sd-wrong").textContent = todo.length ? todo.length : "";
 }
 renderWrong();
@@ -893,7 +880,7 @@ function renderNbList(){
 }
 function renderNbEd(){
   const n=ST.nb.find(x=>x.id===curNb);
-  if(!n){ $("nbEd").innerHTML=`<p class="note" style="margin:auto">왼쪽에서 노트를 고르거나 "+ 새 노트"를 누르세요.<br>예: 콜로케이션 모음, 에세이 아이디어, RTS 표현, 강의 필기</p>`; return; }
+  if(!n){ $("nbEd").innerHTML=`<p class="note" style="margin:auto">왼쪽에서 노트를 고르거나 "새 노트"를 누르세요.<br>예: 콜로케이션 모음, 에세이 아이디어, RTS 표현, 강의 필기</p>`; return; }
   $("nbEd").innerHTML=`<input id="nbTitle" placeholder="제목" value="${h(n.title)}">
     <div class="row"><select id="nbTask"><option value="">유형 연결 없음</option>${taskOpts}</select>
       <span class="note" id="nbSaved">저장됨 · ${fmtTime(n.updated)}</span><span style="flex:1"></span>
@@ -921,7 +908,7 @@ document.addEventListener("click",e=>{
     $("wnTask").value=x.task; $("wnDate").value=x.date; $("wnSrc").value=x.src||""; $("wnQ").value=x.q; $("wnMine").value=x.mine||"";
     $("wnRight").value=x.right||""; $("wnLesson").value=x.lesson||""; pickTags=new Set(x.tags); renderTagPick();
     $("wnSubmit").textContent="수정 저장"; $("wnCancel").style.display=""; $("wrong").scrollIntoView(); return; }
-  if(d.wadd){ e.preventDefault(); resetForm(); $("wnTask").value=d.wadd; $("wrong").scrollIntoView(); $("wnQ").focus(); return; }
+  if(d.wadd){ e.preventDefault(); resetForm(); $("wnTask").value=d.wadd; location.hash="wrong"; $("wnQ").focus(); return; }
   if(d.wfilter){ $("fTask").value=d.wfilter; $("fState").value=""; renderWrong(); return; }
   const nb=e.target.closest("[data-nb]"); if(nb){ curNb=nb.dataset.nb; renderNbList(); renderNbEd(); }
 });
@@ -959,20 +946,20 @@ function renderAll(){
   renderStatic(); TASKS.forEach(t=>renderLog(t.id)); renderProgress(); renderWrong();
   if(!ST.nb.find(n=>n.id===curNb)) curNb = ST.nb.length ? [...ST.nb].sort((a,b)=>b.updated-a.updated)[0].id : null;
   renderNbList(); renderNbEd();
+  renderToday();
   const v=document.getElementById("q").value; if(v) document.getElementById("q").dispatchEvent(new Event("input"));
 }
+renderAll(); route();
 startSync();
 
 /* search */
 const q=document.getElementById("q");
 q.addEventListener("input",()=>{
   const v=q.value.trim().toLowerCase();
-  document.querySelectorAll(".task").forEach(c=>{
-    c.querySelectorAll("mark").forEach(m=>m.replaceWith(m.textContent));
-    if(!v){c.classList.remove("hidden");return;}
-    const hit=c.textContent.toLowerCase().includes(v)||c.dataset.search.includes(v);
-    c.classList.toggle("hidden",!hit);
-    if(hit){c.classList.remove("closed");}
+  TASKS.forEach(t=>{
+    const art=document.getElementById(t.id), li=document.querySelector(`[data-ti="${t.id}"]`);
+    const hit=!v||art.textContent.toLowerCase().includes(v)||art.dataset.search.includes(v);
+    li.classList.toggle("hidden",!hit);
   });
 });
 </script>

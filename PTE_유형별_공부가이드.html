@@ -758,7 +758,7 @@ function route(){
   else if(!["home","tasks","wrong","notes"].includes(hsh)) view="home";
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+view));
   document.querySelectorAll("[data-tab]").forEach(a=>a.classList.toggle("on",a.dataset.tab===view));
-  if(view==="tasks") selectTask(TASKS.some(t=>t.id===hsh)?hsh:(curTask||"rs"));
+  if(view==="tasks"){ const isT=TASKS.some(t=>t.id===hsh); selectTask(isT?hsh:(curTask||"rs"),isT); if(!isT) window.scrollTo(0,0); }
   else if(view===hsh||hsh==="wrong") window.scrollTo(0,0);
   else { const el=document.getElementById(hsh); if(el) el.scrollIntoView(); }
 }

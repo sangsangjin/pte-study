@@ -53,6 +53,7 @@ h3{font-size:17px;margin:0 0 10px}
 .grid{display:grid;gap:14px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+.part{padding:18px}
 .aside{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--sub);font-size:14px;margin:14px 0}
 .btn{font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:38px}
 .btn:hover{background:var(--soft)}
@@ -78,7 +79,7 @@ tr:last-child td{border-bottom:0}
 .part h3{display:flex;justify-content:space-between;align-items:baseline}
 .part h3 span{font-size:13px;color:var(--muted);font-weight:500}
 .part a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
-.part a b{width:56px;font-size:13px;color:var(--sub)}
+.part a b{width:52px;font-size:13px;color:var(--sub)}
 .part a:hover span{text-decoration:underline}
 .pri-row{display:grid;grid-template-columns:64px minmax(0,1fr) 150px;gap:14px;align-items:center;padding:6px 0;font-size:14px;text-decoration:none}
 .pri-row b{font-size:13px}
@@ -225,9 +226,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
 
   <h2 id="structure">시험 구조</h2>
   <p class="lead">약 2시간, 3파트, 22유형. 점수는 10~90점이고 한 문항이 여러 영역 점수에 함께 반영됩니다.</p>
-</div>
   <div class="grid g3" id="parts"></div>
-<div class="narrow">
   <p class="note" style="margin-top:12px"><span class="dot" style="background:var(--sp)"></span> Speaking &nbsp; <span class="dot" style="background:var(--wr)"></span> Writing &nbsp; <span class="dot" style="background:var(--rd)"></span> Reading &nbsp; <span class="dot" style="background:var(--ls)"></span> Listening</p>
 
   <h2 id="priority">어디에 시간을 써야 하나</h2>

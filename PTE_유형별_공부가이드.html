@@ -612,7 +612,7 @@ const docPath = p => `data/users/${myId}/${p}`;
 function setSync(m){
   const el=document.getElementById("syncTxt"); if(!el) return;
   el.textContent = {loading:"☁️ 불러오는 중…",saving:"☁️ 저장 중…",ok:"☁️ 모든 기기 동기화",err:"⚠️ 동기화 실패 (이 기기에만 저장)",local:"💾 이 브라우저에만 저장"}[m]||"";
-  el.title = m==="ok" ? "Claude 계정에 저장됩니다. 폰·PC 어디서 열어도 같은 기록이 보입니다." : m==="local" ? "로컬 파일로 열었습니다. 기록은 이 브라우저에만 저장됩니다." : "";
+  el.title = m==="ok" ? "Claude 계정에 저장됩니다. 폰·PC 어디서 열어도 같은 기록이 보입니다." : m==="local" ? "기록은 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 아래 백업 기능을 쓰세요." : "";
 }
 function save(){ writeLocal(); if(!dbRef) return; clearTimeout(saveTimer); setSync("saving"); saveTimer=setTimeout(flush,700); }
 function flush(){
